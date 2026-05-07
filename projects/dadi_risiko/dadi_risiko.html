@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Risiko Combat — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Game · Utility</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2024</span>
+    </div>
+    <h1 class="hero-headline">Risiko<br><em>Combat Engine</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Choose how many dice to roll for attack and defense, and resolve battles in one click — with real dice faces and results calculated according to the official rules.</p>
+      <div class="hero-actions">
+        <a href="#battle" class="btn-primary">
+          Roll
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Risiko Rules</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">No more lost dice under the table</h2>
+      <p class="section-body">During a Risiko match, people always end up arguing about who rolled the highest die or recounting the results. This tool resolves every battle instantly.</p>
+      <p class="section-body">The attacker can use 1, 2, or 3 dice. The defender as well. Results are sorted in descending order and compared one by one according to the official rules: in case of a tie, the defender always wins.</p>
+      <p class="section-body">The dice faces are drawn entirely with pure CSS — no images, no external SVGs.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Max dice per side</div></div>
+          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Faces per die</div></div>
+          <div class="stat"><div class="stat-num">↓</div><div class="stat-label">Tie → Defense</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ BATTLE ════════════ -->
+<div class="battle-section" id="battle">
+  <div class="battle-wrap reveal">
+    <div class="battle-card">
+
+      <!-- SETUP -->
+      <div class="battle-setup">
+        <div class="setup-row">
+
+          <!-- ATTACKER -->
+          <div class="side-box">
+            <div class="side-eyebrow atk">Attacker</div>
+            <div class="side-title">How many dice?</div>
+            <div class="dice-picker" id="atkPicker">
+              <div class="d-opt active-atk" data-side="atk" data-v="1">1</div>
+              <div class="d-opt" data-side="atk" data-v="2">2</div>
+              <div class="d-opt" data-side="atk" data-v="3">3</div>
+            </div>
+          </div>
+
+          <div class="vs-divider">
+            <div class="vs-line"></div>
+            <div class="vs-word">vs</div>
+            <div class="vs-line"></div>
+          </div>
+
+          <!-- DEFENDER -->
+          <div class="side-box">
+            <div class="side-eyebrow def">Defender</div>
+            <div class="side-title">How many dice?</div>
+            <div class="dice-picker" id="defPicker">
+              <div class="d-opt" data-side="def" data-v="1">1</div>
+              <div class="d-opt" data-side="def" data-v="2">2</div>
+              <div class="d-opt active-def" data-side="def" data-v="3">3</div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ROLL BUTTON -->
+      <div class="roll-area">
+        <button class="roll-btn" id="rollBtn">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="3" width="14" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/>
+            <circle cx="7" cy="7" r="1.5" fill="currentColor"/>
+            <circle cx="13" cy="13" r="1.5" fill="currentColor"/>
+            <circle cx="13" cy="7" r="1.5" fill="currentColor"/>
+            <circle cx="7" cy="13" r="1.5" fill="currentColor"/>
+          </svg>
+          Roll dice
+        </button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="result-area" id="resultArea">
+        <div class="clash-container" id="clashContainer"></div>
+        <div class="outcome" id="outcome">
+          <div class="outcome-score">
+            <div class="score-item">
+              <div class="score-num atk" id="scoreAtk">0</div>
+              <div class="score-lbl">Attack losses</div>
+            </div>
+            <div class="outcome-divider"></div>
+            <div class="score-item">
+              <div class="score-num def" id="scoreDef">0</div>
+              <div class="score-lbl">Defense losses</div>
+            </div>
+          </div>
+          <div class="outcome-text">
+            <div class="outcome-title" id="outcomeTitle">—</div>
+            <div class="outcome-sub">Battles resolved in descending value order</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

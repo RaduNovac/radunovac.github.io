@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Generator — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Security · Utility</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2024</span>
+    </div>
+    <h1 class="hero-headline">Password<br><em>Generator</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">A clean, client-side password generator with full control over length, character sets, and entropy — zero data sent anywhere.</p>
+      <div class="hero-actions">
+        <a href="#generator" class="btn-primary">
+          Try it
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Web Crypto API</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Simple tool, done right</h2>
+      <p class="section-body">Most password generators online are bloated, ad-riddled, or send your generated passwords to a server for "analytics". This one runs entirely in the browser using the <strong style="font-weight:500;color:var(--text-main);">Web Crypto API</strong> — cryptographically secure randomness, no network requests, no logs.</p>
+      <p class="section-body">The goal was to build something I'd actually use: fast to load, readable output, full control over character sets, and a strength meter that tells you something real rather than just flashing green.</p>
+      <p class="section-body">It took an afternoon to build and has been my default ever since. Small projects are often the most satisfying ones.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Bytes sent to server</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">128</div>
+            <div class="stat-label">Max password length</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Character set options</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Combinations possible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     GENERATOR
+════════════════════════════════════════════ -->
+<div class="generator-section" id="generator">
+  <div class="generator-wrap reveal">
+    <div class="generator-card">
+
+      <!-- OUTPUT -->
+      <div class="gen-output">
+        <p class="gen-output-label">Generated password</p>
+        <div class="gen-password-display" id="passwordDisplay">Click generate to start</div>
+        <div class="strength-row">
+          <span class="strength-label">Strength</span>
+          <div class="strength-track"><div class="strength-fill" id="strengthFill" style="width:0%;background:var(--sand)"></div></div>
+          <span class="strength-word" id="strengthWord" style="color:var(--text-light)">—</span>
+        </div>
+        <button class="copy-btn" id="copyBtn" title="Copy to clipboard">
+          <svg id="copyIcon" width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="6" y="6" width="9" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M3 12V3h9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <!-- CONTROLS -->
+      <div class="gen-controls">
+
+        <!-- Length -->
+        <div class="ctrl-group">
+          <span class="ctrl-label">Length</span>
+          <div class="length-row">
+            <input type="number" class="length-num" id="lengthNum" value="16" min="4" max="128">
+            <div class="slider-wrap">
+              <input type="range" class="length-slider" id="lengthSlider" min="4" max="128" value="16">
+              <div class="slider-limits"><span>4</span><span>128</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Flags -->
+        <div class="ctrl-group">
+          <span class="ctrl-label">Character sets</span>
+          <div class="flags-grid" id="flagsGrid">
+
+            <div class="flag-item active" data-key="lowercase">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Lowercase</span>
+                <span class="flag-example">a b c d e</span>
+              </div>
+            </div>
+
+            <div class="flag-item active" data-key="uppercase">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Uppercase</span>
+                <span class="flag-example">A B C D E</span>
+              </div>
+            </div>
+
+            <div class="flag-item active" data-key="numbers">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Numbers</span>
+                <span class="flag-example">0 1 2 3 4</span>
+              </div>
+            </div>
+
+            <div class="flag-item" data-key="symbols">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Symbols</span>
+                <span class="flag-example">! @ # $ %</span>
+              </div>
+            </div>
+
+            <div class="flag-item" data-key="brackets">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Brackets</span>
+                <span class="flag-example">[ ] { } ( )</span>
+              </div>
+            </div>
+
+            <div class="flag-item" data-key="similar">
+              <div class="flag-check">
+                <svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4l3 3 5-6" stroke="white" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </div>
+              <div class="flag-text">
+                <span class="flag-name">Exclude similar</span>
+                <span class="flag-example">no 0 O l 1 I</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- GENERATE BUTTON -->
+      <div class="gen-footer">
+        <button class="generate-btn" id="generateBtn">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13.5 2.5v4h-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 8a6 6 0 0110.3-4.2L13.5 6.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M2.5 13.5v-4h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 8a6 6 0 01-10.3 4.2L2.5 9.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Generate password
+        </button>
+        <span class="gen-hint">Uses Web Crypto API — cryptographically secure</span>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <div class="reveal">
+      <p class="section-label">Features</p>
+      <h2 class="section-title">What makes it tick</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2l1.5 3.5 3.5.5-2.5 2.5.5 3.5L10 10.5l-3 1.5.5-3.5L5 6l3.5-.5L10 2z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M4 14l3 3M13 14l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Cryptographically secure</h4>
+        <p>Uses <code style="font-size:12px;background:var(--cream-deeper);padding:2px 6px;border-radius:4px;">crypto.getRandomValues()</code> under the hood — the same entropy source browsers use for TLS. Far stronger than <code style="font-size:12px;background:var(--cream-deeper);padding:2px 6px;border-radius:4px;">Math.random()</code>.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M10 4v12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Fully client-side</h4>
+        <p>Nothing leaves your browser. No API calls, no analytics, no logging. The page works entirely offline once loaded.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="3" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/><rect x="11" y="11" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>6 character set options</h4>
+        <p>Mix and match lowercase, uppercase, numbers, symbols, brackets. Toggle "Exclude similar" to avoid confusing look-alikes like O/0 and l/1/I.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 14l4-4 3 3 5-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>Real strength meter</h4>
+        <p>Calculated from actual entropy in bits (log₂ of pool size × length), not just character variety. Weak, Fair, Good, Strong, or Unbreakable.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <h4>One-click copy</h4>
+        <p>Hit the copy icon to send it straight to your clipboard. The icon flips to a checkmark for 1.5 seconds so you always know it worked.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 6v4l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Length up to 128 chars</h4>
+        <p>Slider from 4 to 128 characters. Most services cap at 64 — this one doesn't. Generate a 128-char monster for your password manager.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEXT PROJECT -->
+<!--
+<div class="next-section">
+  <a href="#" class="next-card reveal">
+    <div class="next-card-left">
+      <p class="next-label">Next project</p>
+      <h3 class="next-title">Your next project title</h3>
+    </div>
+    <div class="next-arrow">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </a>
+</div>
+-->
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="current-year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+  
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

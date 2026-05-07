@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Codice Fiscale — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Utility · Document</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2024</span>
+    </div>
+    <h1 class="hero-headline">Codice<br><em>Fiscale</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Genera il tuo codice fiscale in un secondo. Inserisci i tuoi dati, ottieni il codice — calcolato interamente nel browser, nessun dato inviato.</p>
+      <div class="hero-actions">
+        <a href="#generator" class="btn-primary">
+          Genera
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Algoritmo CF</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Senza form da compilare online</h2>
+      <p class="section-body">Quante volte hai cercato "calcola codice fiscale" e ti sei ritrovato su siti pieni di pubblicità che magari raccolgono pure i dati? Questo tool gira interamente nel browser.</p>
+      <p class="section-body">L'algoritmo implementa la formula ufficiale del Ministero dell'Economia: consonanti e vocali di nome e cognome, codice mese, giorno con offset per il sesso, codice catastale o estero, e carattere di controllo calcolato con le tabelle pari/dispari.</p>
+      <p class="section-body">Include anche una tabella consultabile di tutti i codici catastali per gli stati esteri, con ricerca live.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">16</div><div class="stat-label">Caratteri generati</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
+          <div class="stat"><div class="stat-num">48</div><div class="stat-label">Stati esteri</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client-side</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ GENERATOR ════════════ -->
+<div class="gen-section" id="generator">
+  <div class="gen-wrap reveal">
+    <div class="gen-card">
+
+      <!-- FORM -->
+      <div class="gen-form">
+        <div class="form-eyebrow">Inserisci i tuoi dati</div>
+        <div class="form-title">Genera il codice</div>
+
+        <div class="fields-row">
+          <div class="field">
+            <label class="field-label" for="cog">Cognome</label>
+            <input class="field-input" type="text" id="cog" placeholder="Rossi" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="nom">Nome</label>
+            <input class="field-input" type="text" id="nom" placeholder="Mario" required>
+          </div>
+        </div>
+
+        <div class="fields-row">
+          <div class="field">
+            <label class="field-label" for="data">Data di nascita</label>
+            <input class="field-input" type="date" id="data" required>
+          </div>
+          <div class="field">
+            <label class="field-label" for="sex">Sesso</label>
+            <div class="select-wrap">
+              <select class="field-select" id="sex">
+                <option value="M">Maschio</option>
+                <option value="F">Femmina</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="com">Codice comune o stato estero</label>
+          <input class="field-input" type="text" id="com" maxlength="4" placeholder="Es. H501 per Roma · Z129 per Romania" required>
+        </div>
+
+        <button class="go-btn" id="generateBtn">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><rect x="3" y="3" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="3" y="10" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><rect x="10" y="3" width="5" height="5" rx="1" stroke="currentColor" stroke-width="1.5"/><path d="M10 12.5h5M12.5 10v5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+          Genera codice fiscale
+        </button>
+      </div>
+
+      <!-- RESULT -->
+      <div class="gen-result">
+        <div class="result-placeholder" id="resultPlaceholder">
+          <svg width="72" height="72" viewBox="0 0 72 72" fill="none">
+            <rect x="8" y="8" width="20" height="20" rx="3" stroke="white" stroke-width="2.5"/>
+            <rect x="44" y="8" width="20" height="20" rx="3" stroke="white" stroke-width="2.5"/>
+            <rect x="8" y="44" width="20" height="20" rx="3" stroke="white" stroke-width="2.5"/>
+            <rect x="13" y="13" width="10" height="10" rx="1.5" fill="white"/>
+            <rect x="49" y="13" width="10" height="10" rx="1.5" fill="white"/>
+            <rect x="13" y="49" width="10" height="10" rx="1.5" fill="white"/>
+            <rect x="44" y="44" width="4" height="4" fill="white"/>
+            <rect x="51" y="44" width="4" height="4" fill="white"/>
+            <rect x="58" y="44" width="4" height="4" fill="white"/>
+            <rect x="44" y="51" width="4" height="4" fill="white"/>
+            <rect x="58" y="51" width="4" height="4" fill="white"/>
+            <rect x="44" y="58" width="4" height="4" fill="white"/>
+            <rect x="58" y="58" width="4" height="4" fill="white"/>
+          </svg>
+          <p>Compila i campi<br>e genera il codice</p>
+        </div>
+
+        <div class="result-box" id="resultBox">
+          <div class="result-lbl">Codice Fiscale Generato</div>
+          <div class="cf-display" id="finalCF"></div>
+          <button class="copy-btn" id="copyBtn">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><rect x="5" y="5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M2 9V2h7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Copia codice
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ACCORDION: Come funziona -->
+<div class="accordion-section reveal">
+  <div class="accordion-wrap">
+    <div class="accordion-card">
+      <div class="accordion-head" id="accHead" onclick="toggleAccordion()">
+        <div class="accordion-head-left">
+          <div class="acc-eyebrow">Algoritmo</div>
+          <div class="acc-title">Come viene calcolato?</div>
+        </div>
+        <div class="acc-icon" id="accIcon">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+      <div class="accordion-body" id="accBody">
+        <div class="accordion-inner">
+          <div class="step">
+            <div class="step-num">1</div>
+            <div class="step-content">
+              <h4>Cognome — 3 caratteri</h4>
+              <p>Si estraggono le prime 3 consonanti. Se non bastano, si aggiungono le vocali nell'ordine in cui compaiono. Se ancora non bastano, si aggiunge "X".</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">2</div>
+            <div class="step-content">
+              <h4>Nome — 3 caratteri</h4>
+              <p>Se il nome ha 4 o più consonanti, si prendono la 1ª, la 3ª e la 4ª. Altrimenti si segue la stessa regola del cognome: consonanti poi vocali.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">3</div>
+            <div class="step-content">
+              <h4>Anno e mese di nascita — 3 caratteri</h4>
+              <p>Le ultime 2 cifre dell'anno, seguite da una lettera che codifica il mese (A=gennaio, B=febbraio… T=dicembre, saltando alcune lettere).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">4</div>
+            <div class="step-content">
+              <h4>Giorno e sesso — 2 caratteri</h4>
+              <p>Il giorno del mese (01–31) per i maschi. Per le femmine si somma 40 al giorno, ottenendo valori da 41 a 71.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">5</div>
+            <div class="step-content">
+              <h4>Comune o stato estero — 4 caratteri</h4>
+              <p>Il codice catastale del comune di nascita (es. H501 per Roma). Per i nati all'estero si usa il codice del paese (es. Z129 per Romania).</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="step-num">6</div>
+            <div class="step-content">
+              <h4>Carattere di controllo — 1 lettera</h4>
+              <p>Un algoritmo assegna valori diversi a ogni carattere a seconda che si trovi in posizione pari o dispari. La somma modulo 26 determina la lettera finale.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- COUNTRY TABLE -->
+<div class="table-section reveal">
+  <div class="table-wrap">
+    <div class="table-card">
+      <div class="table-head-area">
+        <div>
+          <div class="table-eyebrow">Riferimento</div>
+          <div class="table-title">Codici Stati Esteri</div>
+          <div class="table-sub">Usa il codice trovato nel campo "Comune o stato estero" del modulo sopra</div>
+        </div>
+        <div class="search-wrap">
+          <svg class="search-icon" width="14" height="14" viewBox="0 0 14 14" fill="none"><circle cx="6" cy="6" r="4" stroke="rgba(245,240,232,0.3)" stroke-width="1.3"/><path d="M9 9l3 3" stroke="rgba(245,240,232,0.3)" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input class="search-input" type="text" id="searchInput" placeholder="Cerca stato…">
+        </div>
+      </div>
+
+      <div class="table-col-head">
+        <span>Stato</span><span style="text-align:center">Codice</span>
+        <span>Stato</span><span style="text-align:center">Codice</span>
+      </div>
+
+      <div class="country-grid" id="countryGrid"></div>
+      <div class="no-results" id="noResults">Nessuno stato trovato.</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- FOOTER -->
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

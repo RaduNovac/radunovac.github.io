@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RAL Calculator — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Finance · Utility</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2024</span>
+    </div>
+    <h1 class="hero-headline">RAL<br><em>Calculator</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Converti la tua RAL in netto mensile — o parti dal netto che vuoi e scopri la RAL da chiedere. Con aliquote IRPEF 2024 e addizionali regionali.</p>
+      <div class="hero-actions">
+        <a href="#calculator" class="btn-primary">
+          Calcola
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">IRPEF 2024</span>
+</div>
+
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Quanto prendo davvero?</h2>
+      <p class="section-body">Negoziare uno stipendio è complicato quando RAL e netto sembrano due mondi diversi. Questo tool risolve entrambe le direzioni: dai la RAL e ottieni il netto mensile, oppure parti dal netto desiderato e scopri quale RAL devi chiedere.</p>
+      <p class="section-body">Il calcolo usa le aliquote IRPEF 2024 a scaglioni, la contribuzione INPS del 9,19%, le detrazioni da lavoro dipendente, e le addizionali regionali reali per ogni regione italiana.</p>
+      <p class="section-body">Tutto client-side. Nessun dato viene inviato da nessuna parte.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">2024</div><div class="stat-label">Aliquote IRPEF</div></div>
+          <div class="stat"><div class="stat-num">20</div><div class="stat-label">Regioni coperte</div></div>
+          <div class="stat"><div class="stat-num">9,19%</div><div class="stat-label">Contrib. INPS</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CALCULATOR ════════════ -->
+<div class="calc-section" id="calculator">
+  <div class="calc-wrap reveal">
+
+    <!-- CARD 1: RAL → Netto -->
+    <div class="calc-card">
+      <div class="calc-card-head">
+        <div class="card-eyebrow">Da RAL a Netto</div>
+        <div class="card-title">Quanto prendo al mese?</div>
+      </div>
+      <div class="calc-card-body">
+
+        <div class="field">
+          <label class="field-label" for="ralInput">RAL (Lordo Annuale)</label>
+          <input class="field-input" type="number" id="ralInput" placeholder="Es. 35.000">
+        </div>
+
+        <div class="fields-row">
+          <div class="field">
+            <label class="field-label" for="regioneAtN">Regione</label>
+            <div class="select-wrap">
+              <select class="field-select" id="regioneAtN" onchange="populateProv('regioneAtN','provAtN')">
+                <option value="" disabled selected>Seleziona…</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="provAtN">Provincia</label>
+            <div class="select-wrap">
+              <select class="field-select" id="provAtN" disabled>
+                <option>Scegli regione</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="mensAtN">Mensilità contrattuali</label>
+          <div class="select-wrap">
+            <select class="field-select" id="mensAtN">
+              <option value="12">12 Mensilità</option>
+              <option value="13" selected>13 Mensilità</option>
+              <option value="14">14 Mensilità</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="go-btn" onclick="calculateNetto()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Calcola netto
+        </button>
+
+        <div class="result-area" id="resNetto">
+          <div class="result-lbl">Netto Mensile Stimato</div>
+          <div class="result-val" id="valNetto">€ 0</div>
+          <div class="result-sub">Stima indicativa — consulta un CAF per dati precisi</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CARD 2: Netto → RAL -->
+    <div class="calc-card">
+      <div class="calc-card-head">
+        <div class="card-eyebrow">Da Netto a RAL</div>
+        <div class="card-title">Quale RAL devo chiedere?</div>
+      </div>
+      <div class="calc-card-body">
+
+        <div class="field">
+          <label class="field-label" for="nettoInput">Netto Mensile Desiderato</label>
+          <input class="field-input" type="number" id="nettoInput" placeholder="Es. 1.800">
+        </div>
+
+        <div class="fields-row">
+          <div class="field">
+            <label class="field-label" for="regioneNtA">Regione</label>
+            <div class="select-wrap">
+              <select class="field-select" id="regioneNtA" onchange="populateProv('regioneNtA','provNtA')">
+                <option value="" disabled selected>Seleziona…</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label class="field-label" for="provNtA">Provincia</label>
+            <div class="select-wrap">
+              <select class="field-select" id="provNtA" disabled>
+                <option>Scegli regione</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="mensNtA">Mensilità contrattuali</label>
+          <div class="select-wrap">
+            <select class="field-select" id="mensNtA">
+              <option value="12">12 Mensilità</option>
+              <option value="13" selected>13 Mensilità</option>
+              <option value="14">14 Mensilità</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="go-btn" onclick="calculateRal()">
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M4 9h10M10 5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          Calcola RAL
+        </button>
+
+        <div class="result-area" id="resRal">
+          <div class="result-lbl">RAL Annuale Necessaria</div>
+          <div class="result-val" id="valRal">€ 0</div>
+          <div class="result-sub">Stima indicativa — consulta un CAF per dati precisi</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="features-inner">
+    <div class="reveal">
+      <p class="section-label">Come funziona</p>
+      <h2 class="section-title">Il calcolo sotto il cofano</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 15V8l6-5 6 5v7a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.5"/><path d="M8 16v-5h4v5" stroke="currentColor" stroke-width="1.5"/></svg>
+        </div>
+        <h4>Scaglioni IRPEF 2024</h4>
+        <p>Il calcolo applica le aliquote progressive corrette: 23% fino a €28.000, 35% fino a €50.000, 43% oltre — sull'imponibile al netto dei contributi.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M10 7v3l2 2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Contributi INPS 9,19%</h4>
+        <p>Viene dedotto il 9,19% di contribuzione previdenziale a carico del lavoratore dipendente prima di calcolare l'imponibile fiscale.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 17L10 3l7 14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12h8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Addizionali regionali reali</h4>
+        <p>Ogni regione ha un'aliquota diversa — da 1,23% (Lombardia, Veneto) fino a 3,33% (Lazio). Il tool usa i valori reali, non una media.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Detrazioni da lavoro</h4>
+        <p>Incluse le detrazioni IRPEF per redditi da lavoro dipendente: €1.880 sotto i €15.000 e €1.910 nella fascia €15.000–€28.000.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-1">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 3v14M3 10h14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>Calcolo inverso</h4>
+        <p>Il calcolo RAL → Netto funziona in entrambe le direzioni. Per il calcolo inverso usa un approccio iterativo che converge in pochi cicli.</p>
+      </div>
+      <div class="feature-card reveal reveal-delay-2">
+        <div class="feature-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 8V5a1 1 0 011-1h10a1 1 0 011 1v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><rect x="2" y="8" width="16" height="9" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M8 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h4>12, 13 o 14 mensilità</h4>
+        <p>Il divisore mensile cambia in base al contratto. Seleziona le mensilità previste dal tuo CCNL per un netto mensile preciso.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="index.html#about">About</a>
+    <a href="index.html#projects">Projects</a>
+    <a href="index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YGO Life Counter — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Game · Utility</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2024</span>
+    </div>
+    <h1 class="hero-headline">Yu-Gi-Oh<br><em>Life Counter</em></h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Track life points for 1, 2, or 3 duelists. Custom starting LP, quick-damage buttons, full turn log, and automatic winner detection.</p>
+      <div class="hero-actions">
+        <a href="#counter" class="btn-primary">
+          Start duel
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="#" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+</div>
+
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Because phones and scorepads suck</h2>
+      <p class="section-body">Every time we play someone loses track of LP on paper, and the calculator app is painful for three separate scores simultaneously.</p>
+      <p class="section-body">Switch between solo practice, classic 1v1, or a full 3-player free-for-all with a single tap. Each player starts at 8000 LP by default — or you can set any starting value you want before the duel begins.</p>
+      <p class="section-body">Quick-damage presets handle the most common hit values so you barely need to type. A full turn log records every action so you can always go back and check.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">1–3</div><div class="stat-label">Players</div></div>
+          <div class="stat"><div class="stat-num">8000</div><div class="stat-label">Default LP</div></div>
+          <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Turn history</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Bytes to server</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ COUNTER ════════════ -->
+<div class="counter-section" id="counter">
+  <div class="counter-wrap">
+
+    <div class="top-bar reveal">
+      <div class="top-bar-left">
+        <span class="picker-label">Players</span>
+        <div class="picker-btns">
+          <button class="pb" data-n="1">1</button>
+          <button class="pb active" data-n="2">2</button>
+          <button class="pb" data-n="3">3</button>
+        </div>
+      </div>
+      <div class="top-bar-right">
+        <div class="turn-badge">Turn <strong id="turnNum">1</strong></div>
+        <button class="reset-btn" id="resetBtn">
+          <svg width="13" height="13" viewBox="0 0 14 14" fill="none"><path d="M11.5 2.5v4h-4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 7a5 5 0 018.6-3.5L11.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+
+    <div class="players-grid n2 reveal" id="playersGrid"></div>
+
+  </div>
+</div>
+
+<!-- HISTORY -->
+<section class="history-section" id="history">
+  <div class="history-inner">
+    <div class="reveal">
+      <p class="section-label">Duel Log</p>
+      <h2 class="section-title">Turn by turn</h2>
+    </div>
+    <div class="history-log reveal reveal-delay-1" id="historyLog">
+      <p class="h-empty">No turns played yet.</p>
+    </div>
+  </div>
+</section>
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="scrips.js"></script>
+</body>
+</html>

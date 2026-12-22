@@ -31,13 +31,13 @@
     </div>
     <h1 class="hero-headline">RAL<br><em>Calculator</em></h1>
     <div class="hero-bottom">
-      <p class="hero-sub">Converti la tua RAL in netto mensile — o parti dal netto che vuoi e scopri la RAL da chiedere. Con aliquote IRPEF 2024 e addizionali regionali.</p>
+      <p class="hero-sub">Converti la tua RAL in netto mensile — o parti dal netto che vuoi e scopri la RAL da chiedere. Con aliquote IRPEF 2026 e addizionali regionali.</p>
       <div class="hero-actions">
         <a href="#calculator" class="btn-primary">
           Calcola
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <a href="#" class="btn-ghost">GitHub</a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/ral_calculator" class="btn-ghost">GitHub</a>
       </div>
     </div>
   </div>
@@ -48,7 +48,7 @@
   <span class="tech-chip">Vanilla JS</span>
   <span class="tech-chip">HTML5</span>
   <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">IRPEF 2024</span>
+  <span class="tech-chip">IRPEF 2026</span>
 </div>
 
 <section class="overview">
@@ -57,13 +57,13 @@
       <p class="section-label">Overview</p>
       <h2 class="section-title">Quanto prendo davvero?</h2>
       <p class="section-body">Negoziare uno stipendio è complicato quando RAL e netto sembrano due mondi diversi. Questo tool risolve entrambe le direzioni: dai la RAL e ottieni il netto mensile, oppure parti dal netto desiderato e scopri quale RAL devi chiedere.</p>
-      <p class="section-body">Il calcolo usa le aliquote IRPEF 2024 a scaglioni, la contribuzione INPS del 9,19%, le detrazioni da lavoro dipendente, e le addizionali regionali reali per ogni regione italiana.</p>
+      <p class="section-body">Il calcolo usa le aliquote IRPEF 2026 a scaglioni, la contribuzione INPS del 9,19%, le detrazioni da lavoro dipendente, e le addizionali regionali reali per ogni regione italiana.</p>
       <p class="section-body">Tutto client-side. Nessun dato viene inviato da nessuna parte.</p>
     </div>
     <div class="reveal reveal-delay-1">
       <div class="stats-card">
         <div class="stats-grid">
-          <div class="stat"><div class="stat-num">2024</div><div class="stat-label">Aliquote IRPEF</div></div>
+          <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Aliquote IRPEF</div></div>
           <div class="stat"><div class="stat-num">20</div><div class="stat-label">Regioni coperte</div></div>
           <div class="stat"><div class="stat-num">9,19%</div><div class="stat-label">Contrib. INPS</div></div>
           <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
@@ -204,8 +204,8 @@
         <div class="feature-icon">
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 15V8l6-5 6 5v7a1 1 0 01-1 1H5a1 1 0 01-1-1z" stroke="currentColor" stroke-width="1.5"/><path d="M8 16v-5h4v5" stroke="currentColor" stroke-width="1.5"/></svg>
         </div>
-        <h4>Scaglioni IRPEF 2024</h4>
-        <p>Il calcolo applica le aliquote progressive corrette: 23% fino a €28.000, 35% fino a €50.000, 43% oltre — sull'imponibile al netto dei contributi.</p>
+        <h4>Scaglioni IRPEF 2026</h4>
+        <p>Il calcolo applica le aliquote progressive corrette: 23% fino a €28.000, 33% fino a €50.000, 43% oltre — sull'imponibile al netto dei contributi.</p>
       </div>
       <div class="feature-card reveal reveal-delay-1">
         <div class="feature-icon">
@@ -226,7 +226,7 @@
           <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="3" y="5" width="14" height="10" rx="2" stroke="currentColor" stroke-width="1.5"/><path d="M7 9h6M7 12h4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
         </div>
         <h4>Detrazioni da lavoro</h4>
-        <p>Incluse le detrazioni IRPEF per redditi da lavoro dipendente: €1.880 sotto i €15.000 e €1.910 nella fascia €15.000–€28.000.</p>
+        <p>Incluse le detrazioni da lavoro dipendente (fino a €50.000) e il taglio del cuneo fiscale (fino a €40.000).</p>
       </div>
       <div class="feature-card reveal reveal-delay-1">
         <div class="feature-icon">
@@ -251,12 +251,13 @@
   <span class="logo">Radu.</span>
   <p>© <span id="year"></span> Radu. All rights reserved.</p>
   <div class="footer-links">
-    <a href="index.html#about">About</a>
-    <a href="index.html#projects">Projects</a>
-    <a href="index.html#contact">Contact</a>
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
   </div>
 </footer>
 
 <script src="script.js"></script>
+<script src="../../i18n.js"></script>
 </body>
 </html>

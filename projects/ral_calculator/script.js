@@ -54,14 +54,29 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const inps       = ral * 0.0919;
     const imponibile = ral - inps;
 
+    // IRPEF 2026
     let irpef = 0;
     if      (imponibile <= 28000) irpef = imponibile * 0.23;
-    else if (imponibile <= 50000) irpef = (28000 * 0.23) + ((imponibile - 28000) * 0.35);
-    else                          irpef = (28000 * 0.23) + (22000 * 0.35) + ((imponibile - 50000) * 0.43);
+    else if (imponibile <= 50000) irpef = (28000 * 0.23) + ((imponibile - 28000) * 0.33);
+    else                          irpef = (28000 * 0.23) + (22000 * 0.33) + ((imponibile - 50000) * 0.43);
 
-    const detrazione   = imponibile <= 15000 ? 1880 : imponibile <= 28000 ? 1910 : 0;
+    // Detrazione lavoro dipendente (art. 13 TUIR)
+    let detrazione = 0;
+    if      (imponibile <= 15000) detrazione = 1955;
+    else if (imponibile <= 28000) detrazione = 1910 + 1190 * (28000 - imponibile) / 13000;
+    else if (imponibile <= 50000) detrazione = 1910 * (50000 - imponibile) / 22000;
+    if (imponibile > 25000 && imponibile <= 35000) detrazione += 65;
+
+    // Taglio del cuneo fiscale: somma esente fino a 20k, ulteriore detrazione fino a 40k
+    let sommaEsente = 0;
+    if      (imponibile <= 8500)  sommaEsente = imponibile * 0.071;
+    else if (imponibile <= 15000) sommaEsente = imponibile * 0.053;
+    else if (imponibile <= 20000) sommaEsente = imponibile * 0.048;
+    else if (imponibile <= 32000) detrazione += 1000;
+    else if (imponibile <= 40000) detrazione += 1000 * (40000 - imponibile) / 8000;
+
     const addizionale  = imponibile * (fiscalData[reg].aliq / 100);
-    const nettoAnnuale = imponibile - Math.max(0, irpef - detrazione) - addizionale;
+    const nettoAnnuale = imponibile - Math.max(0, irpef - detrazione) - addizionale + sommaEsente;
     return nettoAnnuale / mens;
   }
 

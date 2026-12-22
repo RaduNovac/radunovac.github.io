@@ -8,148 +8,20 @@
       <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
       <link rel="stylesheet" href="style.css">
       <script src="index.js" defer></script>
-      <style>
-        /* ── SECRET DIARY HERO TILE ─────────────────────── */
-        .project-card.diary-hero,
-        .project-card.vault-hero {
-          grid-column: 1 / -1;
-          background: var(--text-main);
-          border-color: var(--text-main);
-          border-radius: 20px;
-          padding: 56px 64px;
-          display: flex;
-          align-items: flex-end;
-          min-height: 320px;
-          position: relative;
-          overflow: hidden;
-          margin-bottom: 8px;
-        }
-        /* kill the white gradient dot on hover */
-        .project-card.diary-hero::after,
-        .project-card.vault-hero::after { display: none; }
-
-        .diary-hero-bg {
-          position: absolute; inset: 0; pointer-events: none;
-          background:
-            radial-gradient(ellipse 55% 90% at 85% 50%, rgba(194,107,71,.18) 0%, transparent 65%),
-            radial-gradient(ellipse 40% 60% at 15% 20%, rgba(107,79,63,.2) 0%, transparent 60%);
-          animation: diaryPulse 6s ease-in-out infinite alternate;
-        }
-        .vault-hero-bg {
-          position: absolute; inset: 0; pointer-events: none;
-          background:
-            radial-gradient(ellipse 58% 92% at 82% 50%, rgba(214,140,90,.18) 0%, transparent 66%),
-            radial-gradient(ellipse 42% 62% at 18% 18%, rgba(90,112,122,.16) 0%, transparent 60%);
-          animation: diaryPulse 6s ease-in-out infinite alternate;
-        }
-        @keyframes diaryPulse { from { opacity:.7; } to { opacity:1; } }
-
-        .diary-hero-lock {
-          position: absolute; top: 48px; right: 64px;
-          color: rgba(245,240,232,.06);
-          transform: scale(4.5) translateX(-4px) translateY(4px);
-          pointer-events: none;
-        }
-        .vault-hero-lock {
-          position: absolute; top: 48px; right: 64px;
-          color: rgba(245,240,232,.06);
-          transform: scale(4.2) translateX(-4px) translateY(4px);
-          pointer-events: none;
-        }
-        .diary-hero-content { position: relative; z-index: 1; max-width: 680px; }
-
-        .project-card.diary-hero .project-tag,
-        .project-card.vault-hero .project-tag { color: var(--terracotta); }
-        .project-card.vault-hero .project-tag {
-          font-size: 0;
-        }
-        .project-card.vault-hero .project-tag::after {
-          content: "Security - Encrypted";
-          font-size: 11px;
-          font-weight: 500;
-          letter-spacing: 0.12em;
-          text-transform: uppercase;
-        }
-
-        .diary-hero-title {
-          font-size: clamp(36px, 4.5vw, 56px);
-          color: var(--white);
-          margin-bottom: 18px;
-        }
-        .diary-hero-desc {
-          font-size: 16px;
-          line-height: 1.72;
-          margin-bottom: 28px;
-          color: rgba(245,240,232,.72);
-          max-width: 560px;
-          font-weight: 300;
-        }
-        .diary-hero-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-        .diary-hero-chips .tech-chip {
-          background: rgba(255,255,255,.08);
-          border-color: rgba(255,255,255,.13);
-          color: rgba(245,240,232,.65);
-          font-size: 12px;
-          padding: 6px 16px;
-        }
-        /* arrow: dark bg so it never shows as a light dot */
-        .project-card.diary-hero .project-arrow,
-        .project-card.vault-hero .project-arrow {
-          background: rgba(255,255,255,.1);
-          width: 40px; height: 40px;
-        }
-        .project-card.diary-hero:hover .project-arrow,
-        .project-card.vault-hero:hover .project-arrow {
-          background: var(--terracotta);
-          opacity: 1; transform: translateY(0);
-        }
-        .project-card.diary-hero:hover,
-        .project-card.vault-hero:hover {
-          border-color: rgba(194,107,71,.45);
-          box-shadow: 0 28px 72px rgba(26,18,8,.3);
-          transform: translateY(-5px);
-        }
-        @media (max-width: 900px) {
-          .project-card.diary-hero,
-          .project-card.vault-hero { padding: 40px 28px; min-height: 240px; }
-          .diary-hero-lock,
-          .vault-hero-lock { right: 28px; top: 28px; transform: scale(3) translateX(-4px) translateY(4px); }
-        }
-      </style>
   </head>
   <body>
-  <!-- NAV -->
     <nav>
-      <a href="" class="nav-logo">Radu.</a>
-      <ul class="nav-links">
-        <li><a href="#about">About</a></li>
+      <a href="#" class="nav-logo">Radu.</a>
+      <ul class="nav-links" id="navLinks">
         <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Experience</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
+        <div class="lang-switch" data-lang-switch></div>
         <a href="#contact" class="nav-cta">Get in touch</a>
-        <!--
-        <a href="projects/password_vault/password_vault.html" class="project-card vault-hero reveal">
-          <div class="vault-hero-bg"></div>
-          <div class="vault-hero-lock">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="12" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 12V9a6 6 0 0112 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 18h8M14 15v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </div>
-          <div class="project-arrow">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="diary-hero-content">
-            <p class="project-tag">Security Â· Encrypted</p>
-            <h3 class="project-title diary-hero-title">Password Vault</h3>
-            <p class="project-desc diary-hero-desc">A local encrypted password manager stored in a JSON file. Add, edit, delete, generate, pin, and audit credentials entirely in the browser.</p>
-            <div class="diary-hero-chips">
-              <span class="tech-chip">AES-GCM 256</span>
-              <span class="tech-chip">PBKDF2</span>
-              <span class="tech-chip">Password Health</span>
-              <span class="tech-chip">Zero server</span>
-            </div>
-          </div>
-        </a>
-        -->
+        <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
       </div>
     </nav>
   <!-- HERO -->
@@ -171,36 +43,64 @@
         </div>
       </div>
     </section>
-  <!-- MARQUEE -->
-    <div class="marquee-section">
-      <div class="marquee-track">
-        <span class="marquee-item">React</span><span class="marquee-dot"></span>
-        <span class="marquee-item">TypeScript</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Node.js</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Python</span><span class="marquee-dot"></span>
-        <span class="marquee-item">PostgreSQL</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Docker</span><span class="marquee-dot"></span>
-        <span class="marquee-item">AWS</span><span class="marquee-dot"></span>
-        <!--<span class="marquee-item">GraphQL</span><span class="marquee-dot"></span>-->
-        <span class="marquee-item">Next.js</span><span class="marquee-dot"></span>
-        <span class="marquee-item">3CAD</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Azure</span><span class="marquee-dot"></span>
-        <!--<span class="marquee-item">Rust</span><span class="marquee-dot"></span>-->
-        <!--Repeat!!!-->
-        <span class="marquee-item">React</span><span class="marquee-dot"></span>
-        <span class="marquee-item">TypeScript</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Node.js</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Python</span><span class="marquee-dot"></span>
-        <span class="marquee-item">PostgreSQL</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Docker</span><span class="marquee-dot"></span>
-        <span class="marquee-item">AWS</span><span class="marquee-dot"></span>
-        <!--<span class="marquee-item">GraphQL</span><span class="marquee-dot"></span>-->
-        <span class="marquee-item">Next.js</span><span class="marquee-dot"></span>
-        <span class="marquee-item">3CAD</span><span class="marquee-dot"></span>
-        <span class="marquee-item">Azure</span><span class="marquee-dot"></span>
-        <!--<span class="marquee-item">Rust</span><span class="marquee-dot"></span>-->
+  <!-- PROJECTS -->
+    <section class="projects" id="projects">
+      <div class="projects-header">
+        <p class="section-label">Projects</p>
+        <h2 class="section-title">Things I've built</h2>
+        <div class="filters"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="sec" aria-pressed="false">Security &amp; privacy</button><button class="filter" data-filter="util" aria-pressed="false">Everyday utilities</button><button class="filter" data-filter="game" aria-pressed="false">Games</button></div>
       </div>
-    </div>
+      <div class="projects-grid">
+        <a href="projects/secret_diary/secret_diary.html" class="project-card featured" data-cat="sec">
+          <p class="project-tag">Security &amp; privacy</p>
+          <h3 class="project-title">Secret Diary</h3>
+          <p class="project-desc">A fully encrypted personal diary. Every entry is locked with your key using AES-GCM 256-bit — stored in a file only you can open. Nothing ever touches a server.</p>
+          <div class="project-tech"><span class="tech-chip">AES-GCM 256</span><span class="tech-chip">PBKDF2</span><span class="tech-chip">Web Crypto API</span><span class="tech-chip">Zero server</span></div>
+        </a>
+        <a href="projects/password_vault/password_vault.html" class="project-card" data-cat="sec">
+          <p class="project-tag">Security &amp; privacy</p>
+          <h3 class="project-title">Password Vault</h3>
+          <p class="project-desc">A local encrypted password manager stored in a JSON file. Add, edit, delete, generate, pin, and audit credentials entirely in the browser.</p>
+          <div class="project-tech"><span class="tech-chip">AES-GCM 256</span><span class="tech-chip">PBKDF2</span><span class="tech-chip">Password Health</span><span class="tech-chip">Zero server</span></div>
+        </a>
+        <a href="projects/pwd_generator/pwd_generator.html" class="project-card" data-cat="sec">
+          <p class="project-tag">Security &amp; privacy</p>
+          <h3 class="project-title">Password Generator</h3>
+          <p class="project-desc">A full-featured password generator with a lot of options to choose</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+        <a href="projects/cf_generator/cf_generator.html" class="project-card" data-cat="util">
+          <p class="project-tag">Everyday utilities</p>
+          <h3 class="project-title">CF Generator</h3>
+          <p class="project-desc">A complete Italian Codice Fiscale generator. Implements the official algorithm — including foreign country codes — entirely in the browser.</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+        <a href="projects/ral_calculator/ral_calculator.html" class="project-card" data-cat="util">
+          <p class="project-tag">Everyday utilities</p>
+          <h3 class="project-title">RAL Calculator</h3>
+          <p class="project-desc">A rough but handy Italian gross-to-net salary calculator. Applies real IRPEF brackets and regional tax rates. Not a substitute for a CAF, but good enough for a quick sanity check.</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+        <a href="projects/wifi_qr_generator/wifi_qr_generator.html" class="project-card" data-cat="util">
+          <p class="project-tag">Everyday utilities</p>
+          <h3 class="project-title">Wi-Fi QR Code generator</h3>
+          <p class="project-desc">A complete Wi-Fi QR Code generator with SSID Name and PWD with various security options. You can download or print directly the QR Code</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+        <a href="projects/dadi_risiko/dadi_risiko.html" class="project-card" data-cat="game">
+          <p class="project-tag">Games</p>
+          <h3 class="project-title">Risiko dice</h3>
+          <p class="project-desc">A full-featured Risiko dice simulator for the table game</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+        <a href="projects/yu_gi_oh_counter/yu_gi_oh_counter.html" class="project-card" data-cat="game">
+          <p class="project-tag">Games</p>
+          <h3 class="project-title">Yu-Gi-Oh Counter</h3>
+          <p class="project-desc">A life points tracker for 1, 2 or 3 duelists. No more paper pads or calculator apps — full turn log included.</p>
+          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
+        </a>
+      </div>
+    </section>
   <!-- ABOUT -->
     <section class="about" id="about">
       <div class="about-grid">
@@ -217,133 +117,13 @@
             <h3>Radu</h3>
             <p class="role">IT Systems Administrator</p>
             <p>CS graduate, sysadmin by profession, developer by passion. I build tools that solve real problems — nothing fancy, just useful. Also taught IT for a year and loved every minute of it.</p>
-            <!--<div class="stat-row">
-              <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Years experience</div></div>
-              <div class="stat"><div class="stat-num">30+</div><div class="stat-label">Projects shipped</div></div>
-              <div class="stat"><div class="stat-num">12</div><div class="stat-label">Technologies mastered</div></div>
-              <div class="stat"><div class="stat-num">∞</div><div class="stat-label">Bugs squashed</div></div>
-            </div>-->
           </div>
         </div>
-      </div>
-    </section>
-  <!-- PROJECTS -->
-    <section class="projects" id="projects">
-      <div class="projects-header reveal">
-        <div>
-          <p class="section-label">Projects</p>
-          <h2 class="section-title">Things I've built</h2>
-        </div>
-        <!--
-        <a href="#contact" class="btn-ghost">
-          <span>See all projects</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        </a>
-        -->
-      </div>
-      <div class="projects-grid">
-        <!--Secret Diary — HERO TILE-->
-        <a href="projects/secret_diary/secret_diary.html" class="project-card diary-hero reveal">
-          <div class="diary-hero-bg"></div>
-          <div class="diary-hero-lock">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="13" width="20" height="14" rx="4" stroke="currentColor" stroke-width="1.8"/><path d="M8 13V10a6 6 0 0112 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="14" cy="20" r="2.5" fill="currentColor"/></svg>
-          </div>
-          <div class="project-arrow">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="diary-hero-content">
-            <p class="project-tag">Privacy · Encrypted</p>
-            <h3 class="project-title diary-hero-title">Secret Diary</h3>
-            <p class="project-desc diary-hero-desc">A fully encrypted personal diary. Every entry is locked with your key using AES-GCM 256-bit — stored in a file only you can open. Nothing ever touches a server.</p>
-            <div class="diary-hero-chips">
-              <span class="tech-chip">AES-GCM 256</span>
-              <span class="tech-chip">PBKDF2</span>
-              <span class="tech-chip">Web Crypto API</span>
-              <span class="tech-chip">Zero server</span>
-            </div>
-          </div>
-        </a>
-        <a href="projects/pwd_generator/pwd_generator.html" class="project-card featured reveal">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Useful</p>
-          <h3 class="project-title">Password Generator</h3>
-          <p class="project-desc">A full-featured password generator with a lot of options to choose</p>
-          <!--
-          <div class="project-tech"><span class="tech-chip">Next.js</span><span class="tech-chip">WebSocket</span><span class="tech-chip">Redis</span><span class="tech-chip">PostgreSQL</span><span class="tech-chip">CRDT</span></div>
-          -->
-        </a>
-        <!--CF Generator-->
-        <a href="projects/cf_generator/cf_generator.html" class="project-card reveal reveal-delay-1">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Utility</p>
-          <h3 class="project-title">CF Generator</h3>
-          <p class="project-desc">A complete Italian Codice Fiscale generator. Implements the official algorithm — including foreign country codes — entirely in the browser.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <!--RAL Calculator-->
-        <a href="projects/ral_calculator/ral_calculator.html" class="project-card reveal reveal-delay-1">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Utility</p>
-          <h3 class="project-title">RAL Calculator</h3>
-          <p class="project-desc">A rough but handy Italian gross-to-net salary calculator. Applies real IRPEF brackets and regional tax rates. Not a substitute for a CAF, but good enough for a quick sanity check.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <!--Wi-Fi CQR Code generator-->
-        <a href="projects/wifi_qr_generator/wifi_qr_generator.html" class="project-card featured reveal">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Useful</p>
-          <h3 class="project-title">Wi-Fi QR Code generator</h3>
-          <p class="project-desc">A complete Wi-Fi QR Code generator with SSID Name and PWD with various security options. You can download or print directly the QR Code</p>
-        </a>
-        <!--Risiko-->
-        <a href="projects/dadi_risiko/dadi_risiko.html" class="project-card featured reveal">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Useful</p>
-          <h3 class="project-title">Risiko dice</h3>
-          <p class="project-desc">A full-featured Risiko dice simulator for the table game</p>
-        </a>
-        <!--Yu Gi Oh game points-->
-        <a href="projects/yu_gi_oh_counter/yu_gi_oh_counter.html" class="project-card reveal reveal-delay-2">
-          <div class="project-arrow"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-          <p class="project-tag">Utility</p>
-          <h3 class="project-title">Yu-Gi-Oh Counter</h3>
-          <p class="project-desc">A life points tracker for 1, 2 or 3 duelists. No more paper pads or calculator apps — full turn log included.</p>
-        </a>
-        <a href="projects/password_vault/password_vault.html" class="project-card vault-hero reveal">
-          <div class="vault-hero-bg"></div>
-          <div class="vault-hero-lock">
-            <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect x="4" y="12" width="20" height="12" rx="3" stroke="currentColor" stroke-width="1.8"/><path d="M8 12V9a6 6 0 0112 0v3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M10 18h8M14 15v6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-          </div>
-          <div class="project-arrow">
-            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="rgba(245,240,232,0.8)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </div>
-          <div class="diary-hero-content">
-            <p class="project-tag">Security Â· Encrypted</p>
-            <h3 class="project-title diary-hero-title">Password Vault</h3>
-            <p class="project-desc diary-hero-desc">A local encrypted password manager stored in a JSON file. Add, edit, delete, generate, pin, and audit credentials entirely in the browser.</p>
-            <div class="diary-hero-chips">
-              <span class="tech-chip">AES-GCM 256</span>
-              <span class="tech-chip">PBKDF2</span>
-              <span class="tech-chip">Password Health</span>
-              <span class="tech-chip">Zero server</span>
-            </div>
-          </div>
-        </a>
       </div>
     </section>
   <!-- SKILLS & EXPERIENCE -->
-    <section class="skills-section" id="skills">
+    <section class="skills-section" id="experience">
       <div class="skills-inner">
-        <div class="reveal">
-          <p class="section-label">Skills</p>
-          <h2 class="section-title">What I work with</h2>
-          <br>
-          <div class="skills-groups">
-            <div class="skill-group"><h4>Systems & Infrastructure</h4><div class="skill-pills"><span class="skill-pill">Windows Server</span><span class="skill-pill">Linux</span><span class="skill-pill">Active Directory</span><span class="skill-pill">Azure</span><span class="skill-pill">Docker</span><span class="skill-pill">AWS</span></div></div>
-            <div class="skill-group"><h4>Development</h4><div class="skill-pills"><span class="skill-pill">Python</span><span class="skill-pill">JavaScript</span><span class="skill-pill">HTML / CSS</span><span class="skill-pill">Node.js</span><span class="skill-pill">SQL</span></div></div>
-            <div class="skill-group"><h4>Other</h4><div class="skill-pills"><span class="skill-pill">Networking</span><span class="skill-pill">IT Teaching</span><span class="skill-pill">3CAD</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">Git</span></div></div>
-          </div>
-        </div>
         <div class="reveal reveal-delay-1">
           <p class="section-label">Experience</p>
           <h2 class="section-title">Where I've been</h2>
@@ -375,7 +155,17 @@
             </div>
           </div>
         </div>
-      </div>
+      <div class="reveal" id="skills">
+          <p class="section-label">Skills</p>
+          <h2 class="section-title">What I work with</h2>
+          <br>
+          <div class="skills-groups">
+            <div class="skill-group"><h4>Systems & Infrastructure</h4><div class="skill-pills"><span class="skill-pill">Windows Server</span><span class="skill-pill">Linux</span><span class="skill-pill">Active Directory</span><span class="skill-pill">Azure</span><span class="skill-pill">Docker</span><span class="skill-pill">AWS</span></div></div>
+            <div class="skill-group"><h4>Development</h4><div class="skill-pills"><span class="skill-pill">Python</span><span class="skill-pill">JavaScript</span><span class="skill-pill">HTML / CSS</span><span class="skill-pill">Node.js</span><span class="skill-pill">SQL</span></div></div>
+            <div class="skill-group"><h4>Other</h4><div class="skill-pills"><span class="skill-pill">Networking</span><span class="skill-pill">IT Teaching</span><span class="skill-pill">3CAD</span><span class="skill-pill">PostgreSQL</span><span class="skill-pill">Git</span></div></div>
+          </div>
+        </div>
+          </div>
     </section>
   <!-- CONTACT -->
     <section class="contact" id="contact">
@@ -404,21 +194,6 @@
         <a href="#contact">Contact</a>
       </div>
     </footer>
-  <!-- PROJECT OVERLAY -->
-  <div class="proj-overlay" id="projOverlay">
-    <div class="proj-overlay-bar">
-      <button class="proj-back-btn" id="projOverlayClose">
-        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        All projects
-      </button>
-      <span class="proj-overlay-title" id="projOverlayTitle"></span>
-      <a class="proj-open-tab" id="projOverlayOpen" href="#" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.5 3H3a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1v-2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/><path d="M8 2h4m0 0v4m0-4L6.5 7.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        Open in new tab
-      </a>
-    </div>
-    <iframe class="proj-overlay-frame" id="projOverlayFrame" src="" title="Project"></iframe>
-  </div>
-
+      <script src="i18n.js"></script>
   </body>
 </html>

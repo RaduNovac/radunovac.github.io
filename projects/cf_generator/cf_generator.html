@@ -7,12 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -27,11 +39,11 @@
       All projects
     </a>
     <div class="hero-meta">
-      <span class="hero-tag">Utility · Document</span>
+      <span class="hero-tag">Everyday utilities</span>
       <span class="hero-dot"></span>
       <span class="hero-year">2024</span>
     </div>
-    <h1 class="hero-headline">Codice<br><em>Fiscale</em></h1>
+    <h1 class="hero-headline">CF Generator</h1>
     <div class="hero-bottom">
       <p class="hero-sub">Genera il tuo codice fiscale in un secondo. Inserisci i tuoi dati, ottieni il codice — calcolato interamente nel browser, nessun dato inviato.</p>
       <div class="hero-actions">
@@ -45,39 +57,7 @@
   </div>
 </section>
 
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <span class="tech-label">Stack</span>
-  <span class="tech-chip">Vanilla JS</span>
-  <span class="tech-chip">HTML5</span>
-  <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">Algoritmo CF</span>
-</div>
-
-<!-- OVERVIEW -->
-<section class="overview">
-  <div class="overview-inner">
-    <div class="reveal">
-      <p class="section-label">Overview</p>
-      <h2 class="section-title">Senza form da compilare online</h2>
-      <p class="section-body">Quante volte hai cercato "calcola codice fiscale" e ti sei ritrovato su siti pieni di pubblicità che magari raccolgono pure i dati? Questo tool gira interamente nel browser.</p>
-      <p class="section-body">L'algoritmo implementa la formula ufficiale del Ministero dell'Economia: consonanti e vocali di nome e cognome, codice mese, giorno con offset per il sesso, codice catastale o estero, e carattere di controllo calcolato con le tabelle pari/dispari.</p>
-      <p class="section-body">Include anche una tabella consultabile di tutti i codici catastali per gli stati esteri, con ricerca live.</p>
-    </div>
-    <div class="reveal reveal-delay-1">
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div class="stat"><div class="stat-num">16</div><div class="stat-label">Caratteri generati</div></div>
-          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
-          <div class="stat"><div class="stat-num">48</div><div class="stat-label">Stati esteri</div></div>
-          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client-side</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ GENERATOR ════════════ -->
+<div class="tool">
 <div class="gen-section" id="generator">
   <div class="gen-wrap reveal">
     <div class="gen-card">
@@ -159,6 +139,43 @@
     </div>
   </div>
 </div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Algoritmo CF</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Senza form da compilare online</h2>
+      <p class="section-body">Quante volte hai cercato "calcola codice fiscale" e ti sei ritrovato su siti pieni di pubblicità che magari raccolgono pure i dati? Questo tool gira interamente nel browser.</p>
+      <p class="section-body">L'algoritmo implementa la formula ufficiale del Ministero dell'Economia: consonanti e vocali di nome e cognome, codice mese, giorno con offset per il sesso, codice catastale o estero, e carattere di controllo calcolato con le tabelle pari/dispari.</p>
+      <p class="section-body">Include anche una tabella consultabile di tutti i codici catastali per gli stati esteri, con ricerca live.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">16</div><div class="stat-label">Caratteri generati</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
+          <div class="stat"><div class="stat-num">48</div><div class="stat-label">Stati esteri</div></div>
+          <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Client-side</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ GENERATOR ════════════ -->
+
 
 <!-- ACCORDION: Come funziona -->
 <div class="accordion-section reveal">
@@ -252,6 +269,13 @@
 
 
 <!-- FOOTER -->
+<div class="next-project">
+  <a href="../ral_calculator/ral_calculator.html">
+    <div><p>Next project</p><h3>RAL Calculator</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <footer>
   <span class="logo">Radu.</span>
   <p>© <span id="year"></span> Radu. All rights reserved.</p>
@@ -264,5 +288,6 @@
 
 <script src="script.js"></script>
 <script src="../../i18n.js"></script>
+<script src="../common.js"></script>
 </body>
 </html>

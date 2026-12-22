@@ -7,11 +7,23 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
 <nav>
   <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>
 
 <section class="hero">
@@ -25,11 +37,11 @@
       All projects
     </a>
     <div class="hero-meta">
-      <span class="hero-tag">Finance · Utility</span>
+      <span class="hero-tag">Everyday utilities</span>
       <span class="hero-dot"></span>
       <span class="hero-year">2024</span>
     </div>
-    <h1 class="hero-headline">RAL<br><em>Calculator</em></h1>
+    <h1 class="hero-headline">RAL Calculator</h1>
     <div class="hero-bottom">
       <p class="hero-sub">Converti la tua RAL in netto mensile — o parti dal netto che vuoi e scopri la RAL da chiedere. Con aliquote IRPEF 2026 e addizionali regionali.</p>
       <div class="hero-actions">
@@ -43,37 +55,7 @@
   </div>
 </section>
 
-<div class="tech-strip">
-  <span class="tech-label">Stack</span>
-  <span class="tech-chip">Vanilla JS</span>
-  <span class="tech-chip">HTML5</span>
-  <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">IRPEF 2026</span>
-</div>
-
-<section class="overview">
-  <div class="overview-inner">
-    <div class="reveal">
-      <p class="section-label">Overview</p>
-      <h2 class="section-title">Quanto prendo davvero?</h2>
-      <p class="section-body">Negoziare uno stipendio è complicato quando RAL e netto sembrano due mondi diversi. Questo tool risolve entrambe le direzioni: dai la RAL e ottieni il netto mensile, oppure parti dal netto desiderato e scopri quale RAL devi chiedere.</p>
-      <p class="section-body">Il calcolo usa le aliquote IRPEF 2026 a scaglioni, la contribuzione INPS del 9,19%, le detrazioni da lavoro dipendente, e le addizionali regionali reali per ogni regione italiana.</p>
-      <p class="section-body">Tutto client-side. Nessun dato viene inviato da nessuna parte.</p>
-    </div>
-    <div class="reveal reveal-delay-1">
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Aliquote IRPEF</div></div>
-          <div class="stat"><div class="stat-num">20</div><div class="stat-label">Regioni coperte</div></div>
-          <div class="stat"><div class="stat-num">9,19%</div><div class="stat-label">Contrib. INPS</div></div>
-          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ CALCULATOR ════════════ -->
+<div class="tool">
 <div class="calc-section" id="calculator">
   <div class="calc-wrap reveal">
 
@@ -191,6 +173,41 @@
 
   </div>
 </div>
+</div>
+
+
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">IRPEF 2026</span>
+</div>
+
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Quanto prendo davvero?</h2>
+      <p class="section-body">Negoziare uno stipendio è complicato quando RAL e netto sembrano due mondi diversi. Questo tool risolve entrambe le direzioni: dai la RAL e ottieni il netto mensile, oppure parti dal netto desiderato e scopri quale RAL devi chiedere.</p>
+      <p class="section-body">Il calcolo usa le aliquote IRPEF 2026 a scaglioni, la contribuzione INPS del 9,19%, le detrazioni da lavoro dipendente, e le addizionali regionali reali per ogni regione italiana.</p>
+      <p class="section-body">Tutto client-side. Nessun dato viene inviato da nessuna parte.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">2026</div><div class="stat-label">Aliquote IRPEF</div></div>
+          <div class="stat"><div class="stat-num">20</div><div class="stat-label">Regioni coperte</div></div>
+          <div class="stat"><div class="stat-num">9,19%</div><div class="stat-label">Contrib. INPS</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Dati inviati</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CALCULATOR ════════════ -->
+
 
 <!-- FEATURES -->
 <section class="features">
@@ -247,6 +264,13 @@
 </section>
 
 
+<div class="next-project">
+  <a href="../wifi_qr_generator/wifi_qr_generator.html">
+    <div><p>Next project</p><h3>Wi-Fi QR Code generator</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <footer>
   <span class="logo">Radu.</span>
   <p>© <span id="year"></span> Radu. All rights reserved.</p>
@@ -259,5 +283,6 @@
 
 <script src="script.js"></script>
 <script src="../../i18n.js"></script>
+<script src="../common.js"></script>
 </body>
 </html>

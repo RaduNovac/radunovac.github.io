@@ -8,22 +8,24 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a href="../../index.html" class="nav-logo">Radu.</a>
-  <!--
-  <ul class="nav-links">
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
     <li><a href="../../index.html#about">About</a></li>
-    <li><a href="../../index.html#projects">Projects</a></li>
-    <li><a href="../../index.html#skills">Experience</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
   </ul>
   <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
     <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
-  -->
 </nav>
 
 <!-- HERO -->
@@ -38,11 +40,11 @@
       All projects
     </a>
     <div class="hero-meta">
-      <span class="hero-tag">Utility · Networking</span>
+      <span class="hero-tag">Everyday utilities</span>
       <span class="hero-dot"></span>
       <span class="hero-year">2024</span>
     </div>
-    <h1 class="hero-headline">WiFi<br><em>QR Generator</em></h1>
+    <h1 class="hero-headline">Wi-Fi QR Code generator</h1>
     <div class="hero-bottom">
       <p class="hero-sub">Type your network name and password, get a print-ready QR code. Guests scan it, they're connected — no typing, no awkward password sharing.</p>
       <div class="hero-actions">
@@ -56,53 +58,7 @@
   </div>
 </section>
 
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <span class="tech-label">Stack</span>
-  <span class="tech-chip">Vanilla JS</span>
-  <span class="tech-chip">HTML5 Canvas</span>
-  <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">qrcode-generator</span>
-</div>
-
-<!-- OVERVIEW -->
-<section class="overview">
-  <div class="overview-inner">
-    <div class="reveal">
-      <p class="section-label">Overview</p>
-      <h2 class="section-title">Your password, zero typing</h2>
-      <p class="section-body">Every time someone comes over, the same ritual: find the router, read the sticker, spell out that 20-character WPA2 key while they mistype it twice. This tool ends that.</p>
-      <p class="section-body">It generates a standard <code style="font-size:13px;background:var(--cream-deeper);padding:2px 8px;border-radius:6px;color:var(--text-main);">WIFI:</code> QR code following the ZXing spec — the same format iOS, Android, and every modern camera app understands natively. No app needed.</p>
-      <p class="section-body">The QR is rendered on a high-resolution canvas (1200×1200 px internally) so it stays crisp whether you download it, drop it into a Word doc, or print it at A4.</p>
-    </div>
-    <div class="reveal reveal-delay-1">
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div class="stat">
-            <div class="stat-num">1200</div>
-            <div class="stat-label">px render resolution</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">0</div>
-            <div class="stat-label">Bytes to server</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">3</div>
-            <div class="stat-label">Security types</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">H</div>
-            <div class="stat-label">Error correction level</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ══════════════════════════════════════════════
-     GENERATOR
-══════════════════════════════════════════════ -->
+<div class="tool">
 <div class="gen-section" id="generator">
   <div class="gen-wrap reveal">
     <div class="gen-card">
@@ -188,6 +144,57 @@
     </div>
   </div>
 </div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5 Canvas</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">qrcode-generator</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Your password, zero typing</h2>
+      <p class="section-body">Every time someone comes over, the same ritual: find the router, read the sticker, spell out that 20-character WPA2 key while they mistype it twice. This tool ends that.</p>
+      <p class="section-body">It generates a standard <code style="font-size:13px;background:var(--cream-deeper);padding:2px 8px;border-radius:6px;color:var(--text-main);">WIFI:</code> QR code following the ZXing spec — the same format iOS, Android, and every modern camera app understands natively. No app needed.</p>
+      <p class="section-body">The QR is rendered on a high-resolution canvas (1200×1200 px internally) so it stays crisp whether you download it, drop it into a Word doc, or print it at A4.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-num">1200</div>
+            <div class="stat-label">px render resolution</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Bytes to server</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">3</div>
+            <div class="stat-label">Security types</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">H</div>
+            <div class="stat-label">Error correction level</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════════════
+     GENERATOR
+══════════════════════════════════════════════ -->
+
 
 <!-- FEATURES -->
 <section class="features">
@@ -244,36 +251,30 @@
 </section>
 
 <!-- NEXT PROJECT -->
-<!--
-<div class="next-section">
-  <a href="../yu_gi_oh_counter/yu_gi_oh_counter.html" class="next-card reveal">
-    <div class="next-card-left">
-      <p class="next-label">Next project</p>
-      <h3 class="next-title">Yu-Gi-Oh Counter</h3>
-    </div>
-    <div class="next-arrow">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-  </a>
-</div>
--->
+
 
 <!-- FOOTER -->
+<div class="next-project">
+  <a href="../dadi_risiko/dadi_risiko.html">
+    <div><p>Next project</p><h3>Risiko dice</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <footer>
   <span class="logo">Radu.</span>
   <p>© <span id="current-year"></span> Radu. All rights reserved.</p>
-  <!--
   <div class="footer-links">
     <a href="../../index.html#about">About</a>
     <a href="../../index.html#projects">Projects</a>
     <a href="../../index.html#contact">Contact</a>
   </div>
-  -->
 </footer>
 
 <div class="toast" id="toast"></div>
 
 <script src="script.js"></script>
 <script src="../../i18n.js"></script>
+<script src="../common.js"></script>
 </body>
 </html>

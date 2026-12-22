@@ -7,12 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -27,11 +39,11 @@
       All projects
     </a>
     <div class="hero-meta">
-      <span class="hero-tag">Game · Utility</span>
+      <span class="hero-tag">Games</span>
       <span class="hero-dot"></span>
       <span class="hero-year">2024</span>
     </div>
-    <h1 class="hero-headline">Risiko<br><em>Combat Engine</em></h1>
+    <h1 class="hero-headline">Risiko dice</h1>
     <div class="hero-bottom">
       <p class="hero-sub">Choose how many dice to roll for attack and defense, and resolve battles in one click — with real dice faces and results calculated according to the official rules.</p>
       <div class="hero-actions">
@@ -45,39 +57,7 @@
   </div>
 </section>
 
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <span class="tech-label">Stack</span>
-  <span class="tech-chip">Vanilla JS</span>
-  <span class="tech-chip">HTML5</span>
-  <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">Risiko Rules</span>
-</div>
-
-<!-- OVERVIEW -->
-<section class="overview">
-  <div class="overview-inner">
-    <div class="reveal">
-      <p class="section-label">Overview</p>
-      <h2 class="section-title">No more lost dice under the table</h2>
-      <p class="section-body">During a Risiko match, people always end up arguing about who rolled the highest die or recounting the results. This tool resolves every battle instantly.</p>
-      <p class="section-body">The attacker can use 1, 2, or 3 dice. The defender as well. Results are sorted in descending order and compared one by one according to the official rules: in case of a tie, the defender always wins.</p>
-      <p class="section-body">The dice faces are drawn entirely with pure CSS — no images, no external SVGs.</p>
-    </div>
-    <div class="reveal reveal-delay-1">
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Max dice per side</div></div>
-          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Faces per die</div></div>
-          <div class="stat"><div class="stat-num">↓</div><div class="stat-label">Tie → Defense</div></div>
-          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════ BATTLE ════════════ -->
+<div class="tool">
 <div class="battle-section" id="battle">
   <div class="battle-wrap reveal">
     <div class="battle-card">
@@ -156,8 +136,52 @@
     </div>
   </div>
 </div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Risiko Rules</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">No more lost dice under the table</h2>
+      <p class="section-body">During a Risiko match, people always end up arguing about who rolled the highest die or recounting the results. This tool resolves every battle instantly.</p>
+      <p class="section-body">The attacker can use 1, 2, or 3 dice. The defender as well. Results are sorted in descending order and compared one by one according to the official rules: in case of a tie, the defender always wins.</p>
+      <p class="section-body">The dice faces are drawn entirely with pure CSS — no images, no external SVGs.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Max dice per side</div></div>
+          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Faces per die</div></div>
+          <div class="stat"><div class="stat-num">↓</div><div class="stat-label">Tie → Defense</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ BATTLE ════════════ -->
+
 
 <!-- FOOTER -->
+<div class="next-project">
+  <a href="../yu_gi_oh_counter/yu_gi_oh_counter.html">
+    <div><p>Next project</p><h3>Yu-Gi-Oh Counter</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <footer>
   <span class="logo">Radu.</span>
   <p>© <span id="year"></span> Radu. All rights reserved.</p>
@@ -170,5 +194,6 @@
 
 <script src="script.js"></script>
 <script src="../../i18n.js"></script>
+<script src="../common.js"></script>
 </body>
 </html>

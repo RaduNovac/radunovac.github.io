@@ -1,0 +1,42 @@
+/* Shared layout for project pages: same nav, spacing and footer as the home page.
+   Loaded after each page's style.css. */
+html { scroll-padding-top: 64px; }
+nav { padding: 0 48px; }
+nav .nav-logo { flex-shrink: 0; }
+nav .nav-links { display: flex; flex: 1; justify-content: center; gap: 36px; list-style: none; }
+nav .nav-links a.current { color: var(--terracotta); }
+nav .nav-right { display: flex; align-items: center; gap: 16px; }
+nav .nav-cta { display: inline-block; white-space: nowrap; }
+.menu-btn { display: none; background: none; border: none; font-size: 22px; color: var(--text-main); cursor: pointer; }
+
+.hero { padding: 104px 48px 40px; }
+.hero .back-link { margin-bottom: 24px; }
+.hero .hero-meta { margin-bottom: 12px; }
+.hero .hero-headline { font-size: clamp(40px, 5vw, 60px); margin-bottom: 24px; }
+.hero .hero-headline br { display: none; }
+.hero .hero-headline em::before { content: ' '; white-space: pre; }
+
+.tool { padding-top: 16px; background: var(--cream); }
+.tool > * { padding-top: 24px; padding-bottom: 72px; scroll-margin-top: 64px; }
+.overview, .features, .accordion-section, .table-section { padding-top: 96px; padding-bottom: 96px; }
+.overview { background: var(--cream-dark); }
+.section-title { font-size: clamp(36px, 4vw, 52px); }
+
+.next-project { padding: 48px; background: var(--cream-dark); }
+.next-project a { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 32px 36px; background: var(--cream); border: 1px solid var(--sand); border-radius: 16px; color: inherit; text-decoration: none; transition: all .3s; }
+.next-project a:hover { border-color: var(--terracotta); transform: translateY(-4px); }
+.next-project p { font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 8px; }
+.next-project h3 { font: 400 24px 'DM Serif Display', serif; }
+.next-project span { font-size: 24px; color: var(--terracotta); }
+
+@media (max-width: 900px) {
+  nav { padding: 0 20px; }
+  nav .nav-cta { display: none; }
+  .menu-btn { display: block; }
+  nav .nav-links { display: none; position: absolute; top: 64px; left: 0; right: 0; flex-direction: column; gap: 20px; padding: 24px; background: var(--cream); border-bottom: 1px solid var(--sand); }
+  nav .nav-links.open { display: flex; }
+  .hero { padding: 88px 24px 32px; }
+  .tool > * { padding-left: 24px; padding-right: 24px; padding-bottom: 48px; }
+  .overview, .features, .accordion-section, .table-section { padding-top: 64px; padding-bottom: 64px; }
+  .next-project { padding: 24px; }
+}

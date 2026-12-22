@@ -7,12 +7,24 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
 </head>
 <body>
 
 <!-- NAV -->
 <nav>
   <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
 </nav>
 
 <!-- HERO -->
@@ -27,11 +39,11 @@
       All projects
     </a>
     <div class="hero-meta">
-      <span class="hero-tag">Security · Utility</span>
+      <span class="hero-tag">Security &amp; privacy</span>
       <span class="hero-dot"></span>
       <span class="hero-year">2024</span>
     </div>
-    <h1 class="hero-headline">Password<br><em>Generator</em></h1>
+    <h1 class="hero-headline">Password Generator</h1>
     <div class="hero-bottom">
       <p class="hero-sub">A clean, client-side password generator with full control over length, character sets, and entropy — zero data sent anywhere.</p>
       <div class="hero-actions">
@@ -45,53 +57,7 @@
   </div>
 </section>
 
-<!-- TECH STRIP -->
-<div class="tech-strip">
-  <span class="tech-label">Stack</span>
-  <span class="tech-chip">Vanilla JS</span>
-  <span class="tech-chip">HTML5</span>
-  <span class="tech-chip">CSS3</span>
-  <span class="tech-chip">Web Crypto API</span>
-</div>
-
-<!-- OVERVIEW -->
-<section class="overview">
-  <div class="overview-inner">
-    <div class="reveal">
-      <p class="section-label">Overview</p>
-      <h2 class="section-title">Simple tool, done right</h2>
-      <p class="section-body">Most password generators online are bloated, ad-riddled, or send your generated passwords to a server for "analytics". This one runs entirely in the browser using the <strong style="font-weight:500;color:var(--text-main);">Web Crypto API</strong> — cryptographically secure randomness, no network requests, no logs.</p>
-      <p class="section-body">The goal was to build something I'd actually use: fast to load, readable output, full control over character sets, and a strength meter that tells you something real rather than just flashing green.</p>
-      <p class="section-body">It took an afternoon to build and has been my default ever since. Small projects are often the most satisfying ones.</p>
-    </div>
-    <div class="reveal reveal-delay-1">
-      <div class="stats-card">
-        <div class="stats-grid">
-          <div class="stat">
-            <div class="stat-num">0</div>
-            <div class="stat-label">Bytes sent to server</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">128</div>
-            <div class="stat-label">Max password length</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">6</div>
-            <div class="stat-label">Character set options</div>
-          </div>
-          <div class="stat">
-            <div class="stat-num">∞</div>
-            <div class="stat-label">Combinations possible</div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ════════════════════════════════════════════
-     GENERATOR
-════════════════════════════════════════════ -->
+<div class="tool">
 <div class="generator-section" id="generator">
   <div class="generator-wrap reveal">
     <div class="generator-card">
@@ -206,6 +172,57 @@
     </div>
   </div>
 </div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Web Crypto API</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Simple tool, done right</h2>
+      <p class="section-body">Most password generators online are bloated, ad-riddled, or send your generated passwords to a server for "analytics". This one runs entirely in the browser using the <strong style="font-weight:500;color:var(--text-main);">Web Crypto API</strong> — cryptographically secure randomness, no network requests, no logs.</p>
+      <p class="section-body">The goal was to build something I'd actually use: fast to load, readable output, full control over character sets, and a strength meter that tells you something real rather than just flashing green.</p>
+      <p class="section-body">It took an afternoon to build and has been my default ever since. Small projects are often the most satisfying ones.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat">
+            <div class="stat-num">0</div>
+            <div class="stat-label">Bytes sent to server</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">128</div>
+            <div class="stat-label">Max password length</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">6</div>
+            <div class="stat-label">Character set options</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">∞</div>
+            <div class="stat-label">Combinations possible</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════
+     GENERATOR
+════════════════════════════════════════════ -->
+
 
 <!-- FEATURES -->
 <section class="features">
@@ -262,21 +279,16 @@
 </section>
 
 <!-- NEXT PROJECT -->
-<!--
-<div class="next-section">
-  <a href="../password_vault/password_vault.html" class="next-card reveal">
-    <div class="next-card-left">
-      <p class="next-label">Next project</p>
-      <h3 class="next-title">Password Vault</h3>
-    </div>
-    <div class="next-arrow">
-      <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M4 10h12M12 5l5 5-5 5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
-  </a>
-</div>
--->
+
 
 <!-- FOOTER -->
+<div class="next-project">
+  <a href="../cf_generator/cf_generator.html">
+    <div><p>Next project</p><h3>CF Generator</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
 <footer>
   <span class="logo">Radu.</span>
   <p>© <span id="current-year"></span> Radu. All rights reserved.</p>
@@ -285,9 +297,9 @@
     <a href="../../index.html#projects">Projects</a>
     <a href="../../index.html#contact">Contact</a>
   </div>
-  
 </footer>
 <script src="script.js"></script>
 <script src="../../i18n.js"></script>
+<script src="../common.js"></script>
 </body>
 </html>

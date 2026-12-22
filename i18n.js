@@ -1,6 +1,7 @@
 // IT / EN language switch shared by every page. PAIRS = [english, italian]
 (() => {
-const PAIRS = [["Projects","Progetti"],
+const PAIRS = [["Next project","Prossimo progetto"],
+["Projects","Progetti"],
 ["About","Chi sono"],
 ["Experience","Esperienza"],
 ["Contact","Contatti"],

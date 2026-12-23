@@ -99,6 +99,11 @@
     .sn-dot { display:inline-block; width:10px; height:10px; border-radius:3px; margin-right:8px; }
     @media(max-width:900px){ .sn-section{padding-left:24px;padding-right:24px} .sn-card{padding:20px} .sn-grid{grid-template-columns:1fr} .sn-row{grid-template-columns:1fr 90px auto} }
 
+    .sn-card > p.sn-error { color:#ff8a7a; margin:10px 0 0; }
+    .sn-card > p.ok { color:#9fd08a; margin:10px 0 0; }
+    .sn-card > p.bad { color:#ff8a7a; }
+    .sn-card > p:empty { margin:0; min-height:0; }
+
     /* NEXT */
     .next-section { padding:0 48px 120px; background:var(--cream-dark); }
     .next-card { max-width:1200px; margin:0 auto; background:var(--text-main); border-radius:20px; padding:56px 64px; display:flex; justify-content:space-between; align-items:center; gap:40px; text-decoration:none; color:inherit; transition:all .3s; position:relative; overflow:hidden; }

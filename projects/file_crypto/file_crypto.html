@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>File Encryptor — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Security &amp; privacy</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2026</span>
+    </div>
+    <h1 class="hero-headline">File Encryptor</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Encrypt a file with a password or check its hash. The file never leaves your device.</p>
+      <div class="hero-actions">
+        <a href="#filetool" class="btn-primary">
+          Choose a file
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/file_crypto" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool">
+<div class="sn-section" id="filetool">
+  <div class="sn-card">
+    <h2>Your file</h2>
+    <p>Drop it here or choose it from your device. Up to 500 MB.</p>
+    <label class="drop" id="drop">
+      <input type="file" id="file">
+      <span>Drop a file here, or click to choose</span>
+      <strong id="fileInfo" translate="no"></strong>
+    </label>
+    <p class="sn-error" id="fileError" role="alert" translate="no"></p>
+  </div>
+
+  <div class="sn-card">
+    <h2 id="cryptTitle" translate="no"></h2>
+    <p id="cryptHelp" translate="no"></p>
+    <form id="cryptForm">
+      <div class="fields">
+        <div><label for="password">Password</label><input id="password" type="password" autocomplete="off"></div>
+        <div id="confirmBox"><label for="confirm">Repeat the password</label><input id="confirm" type="password" autocomplete="off"></div>
+      </div>
+      <label class="check"><input type="checkbox" id="show"> <span>Show the password</span></label>
+      <div class="sn-actions"><button type="submit" class="primary" id="run" translate="no"></button></div>
+    </form>
+    <p class="sn-error" id="cryptError" role="alert" translate="no"></p>
+    <p class="ok" id="cryptDone" role="status" translate="no"></p>
+  </div>
+
+  <div class="sn-card">
+    <h2>File hash</h2>
+    <p>Compare it with the value published by whoever gave you the file.</p>
+    <div class="fields">
+      <div><label for="algorithm">Algorithm</label><select id="algorithm" translate="no"><option>SHA-256</option><option>SHA-512</option><option>SHA-1</option></select></div>
+      <div><label for="expected">Expected hash (optional)</label><input id="expected" type="text" spellcheck="false" autocomplete="off"></div>
+    </div>
+    <div class="sn-actions">
+      <button type="button" class="primary" id="hash">Compute hash</button>
+      <button type="button" id="copy" hidden>Copy</button>
+    </div>
+    <p class="digest" id="digest" translate="no"></p>
+    <p id="match" role="status" translate="no"></p>
+  </div>
+</div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">Web Crypto</span>
+  <span class="tech-chip">AES-256-GCM</span>
+  <span class="tech-chip">PBKDF2</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Protect a file before you send it</h2>
+      <p class="section-body">The file is encrypted with AES-256-GCM, using a key derived from your password with PBKDF2. A wrong password or a modified file is detected and refused.</p>
+      <p class="section-body">There is no recovery: if you forget the password, the file cannot be opened. Send the password through a different channel than the file.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">256</div><div class="stat-label">bit AES key</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-project">
+  <a href="../mail_headers/mail_headers.html">
+    <div><p>Next project</p><h3>Email Header Analyzer</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="filecrypto.js"></script>
+<script src="../../i18n.js"></script>
+<script src="script.js"></script>
+<script src="../common.js"></script>
+</body>
+</html>

@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Device Test — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Everyday utilities</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2026</span>
+    </div>
+    <h1 class="hero-headline">Device Test</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Check a screen for dead pixels and try webcam and microphone. Nothing is recorded or sent anywhere.</p>
+      <div class="hero-actions">
+        <a href="#tests" class="btn-primary">
+          Start testing
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/device_test" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool">
+<div class="sn-section" id="tests">
+  <div class="sn-card">
+    <h2>Screen</h2>
+    <p>Full screen solid colours to spot dead or stuck pixels. Click or use the arrows to change colour, Esc to exit. Clean the screen first.</p>
+    <div class="sn-actions"><button type="button" class="primary" id="screenStart">Start screen test</button></div>
+    <p id="screenInfo" translate="no"></p>
+  </div>
+
+  <div class="sn-card">
+    <h2>Webcam</h2>
+    <p>The browser will ask for permission. The picture is only shown to you.</p>
+    <div class="sn-actions">
+      <button type="button" class="primary" id="camStart" translate="no"></button>
+      <select id="camSelect" aria-label="Camera" hidden translate="no"></select>
+      <label class="check" id="mirrorBox" hidden><input type="checkbox" id="mirror" checked> <span>Mirror image</span></label>
+    </div>
+    <p class="sn-error" id="camError" role="alert" translate="no"></p>
+    <video id="video" autoplay playsinline muted hidden></video>
+    <p id="camInfo" translate="no"></p>
+  </div>
+
+  <div class="sn-card">
+    <h2>Microphone</h2>
+    <p>Speak and watch the level. You can record five seconds and play them back: the recording stays in this tab.</p>
+    <div class="sn-actions">
+      <button type="button" class="primary" id="micStart" translate="no"></button>
+      <select id="micSelect" aria-label="Microphone" hidden translate="no"></select>
+      <button type="button" id="record" hidden translate="no"></button>
+    </div>
+    <p class="sn-error" id="micError" role="alert" translate="no"></p>
+    <div id="micPanel" hidden>
+      <div class="meter" role="meter" aria-label="Level" aria-valuemin="0" aria-valuemax="100"><span id="level"></span><i id="peak"></i></div>
+      <p id="micInfo" translate="no"></p>
+    </div>
+    <audio id="playback" controls hidden></audio>
+  </div>
+</div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">Fullscreen API</span>
+  <span class="tech-chip">getUserMedia</span>
+  <span class="tech-chip">Web Audio</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Check a PC in a couple of minutes</h2>
+      <p class="section-body">Useful when preparing a computer or checking a second-hand one: screen, camera and microphone without installing anything.</p>
+      <p class="section-body">Together with the Keyboard Tester it makes a small toolkit for checking hardware.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">3</div><div class="stat-label">Devices tested</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-project">
+  <a href="../dadi_risiko/dadi_risiko.html">
+    <div><p>Next project</p><h3>Risiko dice</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="../../i18n.js"></script>
+<script src="script.js"></script>
+<script src="../common.js"></script>
+</body>
+</html>

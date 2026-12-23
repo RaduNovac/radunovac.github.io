@@ -25,6 +25,11 @@ let autoLockDeadline = 0;
 let autoLockInterval = null;
 let autoLockPaused = false;
 let toastTimer = null;
+let fileHandle = null;    // file that "Save vault" overwrites (Chrome, Edge)
+let pickedHandle = null;  // file chosen but not unlocked yet
+let clipboardTimer = null;
+let clearOnFocus = false;
+const PICKER_TYPES = [{ description: 'Encrypted vault', accept: { 'application/json': ['.json'] } }];
 const revealedEntries = new Set();
 
 const viewState = {
@@ -180,6 +185,7 @@ function sanitizeEntry(entry) {
   const timestamp = nowISO();
   return {
     id: String(entry.id || createEntryId()),
+    title: String(entry.title || '').trim() || (entry.url ? getSiteLabel(entry.url) : String(entry.username || '').trim() || 'Account'),
     url: String(entry.url || '').trim(),
     username: String(entry.username || '').trim(),
     password: String(entry.password || ''),
@@ -293,6 +299,7 @@ function resetSearchUi() {
 
 function resetForm() {
   editingId = null;
+  $('entryTitle').value = '';
   $('entryUrl').value = '';
   $('entryUser').value = '';
   $('entryPassword').value = '';
@@ -319,12 +326,15 @@ function resetVaultState() {
   vaultData = null;
   vaultFile = null;
   vaultSalt = null;
+  fileHandle = null;
+  pickedHandle = null;
+  closeModals();
+  clearClipboard();
   editingId = null;
   revealedEntries.clear();
   stopAutoLock();
   setDirty(false);
   $('topSaveBar').classList.remove('visible');
-  $('vaultWorkbench').classList.remove('visible');
   $('vaultNameTag').textContent = 'My Vault';
   $('editorEntryCount').textContent = '0 saved accounts';
   $('entriesList').innerHTML = '';
@@ -375,6 +385,7 @@ function buildPasswordCounts(entries) {
 function matchesSearch(entry, query) {
   if (!query) return true;
   const haystack = [
+    entry.title,
     entry.url,
     entry.username,
     entry.notes,
@@ -407,7 +418,7 @@ function compareEntries(a, b) {
     case 'created':
       return b.createdAt.localeCompare(a.createdAt);
     case 'az':
-      return `${getSiteLabel(a.url)} ${a.username}`.localeCompare(`${getSiteLabel(b.url)} ${b.username}`);
+      return `${a.title} ${a.username}`.localeCompare(`${b.title} ${b.username}`);
     case 'domain':
       return getSiteLabel(a.url).localeCompare(getSiteLabel(b.url)) || a.username.localeCompare(b.username);
     case 'recent':
@@ -492,7 +503,7 @@ function renderEntryCard(entry, passwordCounts) {
   const reused = (passwordCounts.get(entry.password) || 0) > 1;
   const old = isOldPassword(entry);
   const safeUrl = withProtocol(entry.url);
-  const siteLabel = escapeHtml(getSiteLabel(entry.url));
+  const siteLabel = escapeHtml(entry.url ? getSiteLabel(entry.url) : 'No website');
   const urlText = escapeHtml(entry.url || '');
   const username = escapeHtml(entry.username);
   const passwordText = revealed ? escapeHtml(entry.password) : escapeHtml(maskPassword(entry.password));
@@ -513,7 +524,7 @@ function renderEntryCard(entry, passwordCounts) {
         <div class="vault-entry-main">
           <span class="vault-entry-kicker">${siteLabel}</span>
           <div class="entry-header vault-entry-title-row">
-            <span class="entry-title">${username || '(no username saved)'}</span>
+            <span class="entry-title">${escapeHtml(entry.title)}</span>
             <span class="entry-date">Updated ${formatDateTime(entry.updatedAt)}</span>
           </div>
           ${safeUrl ? `<a class="vault-entry-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noreferrer noopener">${urlText}</a>` : '<span class="vault-entry-link muted">No URL saved</span>'}
@@ -608,6 +619,7 @@ function populateForm(entryId) {
   const entry = vaultData.entries.find(item => item.id === entryId);
   if (!entry) return;
   editingId = entry.id;
+  $('entryTitle').value = entry.title;
   $('entryUrl').value = entry.url;
   $('entryUser').value = entry.username;
   $('entryPassword').value = entry.password;
@@ -620,7 +632,7 @@ function populateForm(entryId) {
   $('deleteEntryBtn').style.display = 'inline-flex';
   updateEntryStrength();
   renderVault();
-  $('vaultWorkbench').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  openModal('entryModal');
 }
 
 async function copyText(text) {
@@ -771,7 +783,7 @@ function startAutoLock() {
 
     const remaining = autoLockDeadline - Date.now();
     if (remaining <= 0) {
-      if (isDirty) {
+      if (isDirty || isFormPending()) {
         autoLockPaused = true;
         updateAutoLockInfo();
         showToast('Auto-lock paused because the vault has unsaved changes', 'warn');
@@ -791,7 +803,6 @@ function openVaultEditor(salt) {
   clearAuthErrors();
   revealedEntries.clear();
   $('topSaveBar').classList.add('visible');
-  $('vaultWorkbench').classList.add('visible');
   showPanel('panelEditor');
   resetSearchUi();
   resetForm();
@@ -823,6 +834,7 @@ async function createVault() {
 
   const salt = crypto.getRandomValues(new Uint8Array(16));
   vaultKey = await deriveKey(password, salt);
+  fileHandle = null;
   vaultData = sanitizeVaultPayload({
     meta: { name: vaultName, createdAt: nowISO(), updatedAt: nowISO() },
     entries: []
@@ -850,6 +862,7 @@ async function loadVault() {
     const { key, data, salt } = await deserializeVault(password, text);
     vaultKey = key;
     vaultData = data;
+    fileHandle = pickedHandle;
     openVaultEditor(salt);
     showToast(`Vault unlocked - ${data.entries.length} account${data.entries.length === 1 ? '' : 's'} loaded`, 'success');
   } catch {
@@ -874,19 +887,15 @@ function saveEntry() {
   if (!vaultData) return;
 
   const url = $('entryUrl').value.trim();
+  const title = $('entryTitle').value.trim() || (url ? getSiteLabel(url) : '');
   const username = $('entryUser').value.trim();
   const password = $('entryPassword').value;
   const notes = $('entryNotes').value.trim();
   const favorite = $('entryFavorite').checked;
   const has2FA = $('entry2FA').checked;
 
-  if (!url) {
-    showToast('Add a website URL first', 'error');
-    return;
-  }
-
-  if (!username) {
-    showToast('Add a username or email first', 'error');
+  if (!title) {
+    showToast('Add a name first', 'error');
     return;
   }
 
@@ -902,6 +911,7 @@ function saveEntry() {
     if (!existing) return;
 
     const passwordChanged = existing.password !== password;
+    existing.title = title;
     existing.url = url;
     existing.username = username;
     existing.password = password;
@@ -913,14 +923,16 @@ function saveEntry() {
 
     vaultData.meta.updatedAt = timestamp;
     setDirty(true);
+    closeModals();
+    resetForm();
     renderVault();
-    populateForm(existing.id);
     showToast('Account updated in memory', 'success');
     return;
   }
 
   const entry = sanitizeEntry({
     id: createEntryId(),
+    title,
     url,
     username,
     password,
@@ -935,9 +947,23 @@ function saveEntry() {
   vaultData.entries.push(entry);
   vaultData.meta.updatedAt = timestamp;
   setDirty(true);
+  closeModals();
+  resetForm();
   renderVault();
-  populateForm(entry.id);
   showToast('Account added to the vault', 'success');
+}
+
+// True when the editor holds something that is not in the vault yet
+function isFormPending() {
+  const saved = (vaultData && vaultData.entries.find(entry => entry.id === editingId)) ||
+    { title: '', url: '', username: '', password: '', notes: '', favorite: false, has2FA: false };
+  return $('entryTitle').value.trim() !== saved.title ||
+    $('entryUrl').value.trim() !== saved.url ||
+    $('entryUser').value.trim() !== saved.username ||
+    $('entryPassword').value !== saved.password ||
+    $('entryNotes').value.trim() !== saved.notes ||
+    $('entryFavorite').checked !== saved.favorite ||
+    $('entry2FA').checked !== saved.has2FA;
 }
 
 function deleteCurrentEntry() {
@@ -946,7 +972,7 @@ function deleteCurrentEntry() {
   const existing = vaultData.entries.find(entry => entry.id === editingId);
   if (!existing) return;
 
-  if (!window.confirm(`Delete the entry for ${existing.username} on ${getSiteLabel(existing.url)}?`)) {
+  if (!window.confirm(`Delete the entry "${existing.title}"?`)) {
     return;
   }
 
@@ -954,6 +980,7 @@ function deleteCurrentEntry() {
   vaultData.meta.updatedAt = nowISO();
   revealedEntries.delete(editingId);
   setDirty(true);
+  closeModals();
   resetForm();
   renderVault();
   showToast('Account deleted from the vault', 'success');
@@ -962,12 +989,28 @@ function deleteCurrentEntry() {
 async function downloadVault() {
   if (!vaultKey || !vaultData || !vaultSalt) return;
 
+  // Add what is still in the editor; if it is incomplete, saveEntry explains why and we stop
+  if (isFormPending()) {
+    saveEntry();
+    if (isFormPending()) return;
+  }
+
   try {
     vaultData.meta.updatedAt = nowISO();
     const fileText = await serializeVault(vaultKey, vaultSalt, sanitizeVaultPayload(vaultData));
     const blob = new Blob([fileText], { type: 'application/json' });
+    if (window.showSaveFilePicker) {
+      fileHandle = fileHandle || await window.showSaveFilePicker({ suggestedName: 'password-vault.json', types: PICKER_TYPES });
+      const writable = await fileHandle.createWritable();
+      await writable.write(blob);
+      await writable.close();
+      setDirty(false);
+      renderVault();
+      showToast('Vault saved to file', 'success');
+      return;
+    }
     const anchor = document.createElement('a');
-    const stamp = new Date().toISOString().slice(0, 10);
+    const stamp = new Date().toLocaleString('sv-SE').slice(0, 16).replace(' ', '_').replace(':', '-');
     anchor.href = URL.createObjectURL(blob);
     anchor.download = `password-vault-${stamp}.json`;
     document.body.appendChild(anchor);
@@ -977,8 +1020,10 @@ async function downloadVault() {
     setDirty(false);
     renderVault();
     showToast('Encrypted vault downloaded', 'success');
-  } catch {
-    showToast('Vault download failed - try again', 'error');
+  } catch (error) {
+    if (error && error.name === 'AbortError') return; // the user closed the file dialog
+    fileHandle = null; // ask where to save on the next try
+    showToast('Saving failed - try again', 'error');
   }
 }
 
@@ -989,7 +1034,7 @@ function forceLockVault(message, toastType = '') {
 
 function requestLockVault() {
   if (!vaultKey || !vaultData) return;
-  if (isDirty) {
+  if (isDirty || isFormPending()) {
     const shouldLock = window.confirm('You have unsaved changes. Locking now will discard anything not downloaded. Continue?');
     if (!shouldLock) return;
   }
@@ -1038,7 +1083,7 @@ function handleEntryAction(action, id) {
   }
 
   if (action === 'copy-password') {
-    copyText(entry.password).then(copied => {
+    copySecret(entry.password).then(copied => {
       showToast(copied ? 'Password copied' : 'Copy failed', copied ? 'success' : 'error');
     });
     return;
@@ -1052,7 +1097,7 @@ function handleEntryAction(action, id) {
 }
 
 window.addEventListener('beforeunload', event => {
-  if (!isDirty) return;
+  if (!isDirty && !(vaultData && isFormPending())) return;
   event.preventDefault();
   event.returnValue = '';
 });
@@ -1109,7 +1154,7 @@ $('toggleEditorPasswordBtn').addEventListener('click', () => {
   $('toggleEditorPasswordBtn').textContent = reveal ? 'Hide' : 'Show';
 });
 $('copyEditorPasswordBtn').addEventListener('click', async () => {
-  const copied = await copyText($('entryPassword').value);
+  const copied = await copySecret($('entryPassword').value);
   showToast(copied ? 'Password copied' : 'Copy failed', copied ? 'success' : 'error');
 });
 $('copyGeneratedBtn').addEventListener('click', async () => {
@@ -1117,7 +1162,7 @@ $('copyGeneratedBtn').addEventListener('click', async () => {
     showToast('Generate a password first', 'error');
     return;
   }
-  const copied = await copyText(generatorState.lastPassword);
+  const copied = await copySecret(generatorState.lastPassword);
   showToast(copied ? 'Generated password copied' : 'Copy failed', copied ? 'success' : 'error');
 });
 $('useGeneratedBtn').addEventListener('click', useGeneratedPassword);
@@ -1159,6 +1204,167 @@ $('newKeyConfirm').addEventListener('keydown', event => {
 });
 $('loadKey').addEventListener('keydown', event => {
   if (event.key === 'Enter') loadVault();
+});
+
+// ── Modals
+function openModal(id) {
+  $(id).classList.add('open');
+  document.body.classList.add('modal-open');
+}
+
+function closeModals() {
+  document.querySelectorAll('.vault-modal').forEach(modal => modal.classList.remove('open'));
+  document.body.classList.remove('modal-open');
+  $('keyForm').reset();
+  $('keyError').classList.remove('visible');
+}
+
+function dismissModals() {
+  const editing = $('entryModal').classList.contains('open');
+  if (editing && isFormPending() && !window.confirm('Discard the changes to this account?')) return;
+  closeModals();
+  resetForm();
+  renderVault();
+}
+
+$('newEntryBtn').addEventListener('click', () => {
+  resetForm();
+  openModal('entryModal');
+  $('entryTitle').focus();
+});
+$('closeEntryBtn').addEventListener('click', dismissModals);
+$('cancelKeyBtn').addEventListener('click', dismissModals);
+document.querySelectorAll('.vault-modal').forEach(modal => {
+  modal.addEventListener('mousedown', event => { if (event.target === modal) dismissModals(); });
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && document.body.classList.contains('modal-open')) dismissModals();
+  if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 's' && vaultData) {
+    event.preventDefault();
+    if (!$('keyModal').classList.contains('open')) downloadVault();
+  }
+});
+
+// ── Open the file with a handle, so it can be saved in place
+if (window.showOpenFilePicker) {
+  $('fileInput').addEventListener('click', async event => {
+    event.preventDefault();
+    try {
+      const [handle] = await window.showOpenFilePicker({ types: PICKER_TYPES });
+      const file = await handle.getFile();
+      vaultFile = await file.arrayBuffer();
+      pickedHandle = handle;
+      $('fileDrop').classList.add('loaded');
+      $('fileDropText').innerHTML = `<strong>${escapeHtml(file.name)}</strong> ready to unlock`;
+    } catch (error) {
+      if (error.name !== 'AbortError') showToast('Could not open the file', 'error');
+    }
+  });
+}
+
+// ── Clipboard: passwords are cleared after 30 seconds
+async function clearClipboard() {
+  if (!clipboardTimer && !clearOnFocus) return;
+  clearTimeout(clipboardTimer);
+  clipboardTimer = null;
+  try {
+    await navigator.clipboard.writeText('');
+    clearOnFocus = false;
+  } catch {
+    clearOnFocus = true; // browsers only allow it while the page has focus
+  }
+}
+
+async function copySecret(text) {
+  const copied = await copyText(text);
+  if (copied) {
+    clearTimeout(clipboardTimer);
+    clearOnFocus = false;
+    clipboardTimer = setTimeout(clearClipboard, 30000);
+  }
+  return copied;
+}
+window.addEventListener('focus', () => { if (clearOnFocus) clearClipboard(); });
+
+// ── Change master key
+$('changeKeyBtn').addEventListener('click', () => { openModal('keyModal'); $('oldKey').focus(); });
+$('keyForm').addEventListener('submit', async event => {
+  event.preventDefault();
+  const next = $('nextKey').value;
+  if (next !== $('nextKeyConfirm').value) return showAuthError('keyError', 'Keys do not match');
+  try {
+    // The current key is right if it opens something encrypted with the key in use
+    const probe = await encrypt(vaultKey, 'probe');
+    await decrypt(await deriveKey($('oldKey').value, vaultSalt), probe.iv, probe.data);
+  } catch {
+    return showAuthError('keyError', 'The current key is wrong');
+  }
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  vaultKey = await deriveKey(next, salt);
+  vaultSalt = salt;
+  setDirty(true);
+  closeModals();
+  showToast('Key changed - save the vault to apply it', 'warn');
+});
+
+// ── CSV import (Chrome, Edge, Firefox, Bitwarden, LastPass)
+function parseCsv(text) {
+  const rows = [];
+  let row = [], cell = '', quoted = false;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i];
+    if (quoted) {
+      if (c !== '"') cell += c;
+      else if (text[i + 1] === '"') { cell += '"'; i += 1; }
+      else quoted = false;
+    } else if (c === '"') quoted = true;
+    else if (c === ',') { row.push(cell); cell = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i += 1;
+      row.push(cell); rows.push(row); row = []; cell = '';
+    } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+
+function importCsv(text) {
+  const [header, ...rows] = parseCsv(text.replace(/^\uFEFF/, ''));
+  const names = (header || []).map(normalizeText);
+  const column = (...options) => names.findIndex(name => options.includes(name));
+  const cols = {
+    title: column('name', 'title'),
+    url: column('url', 'login_uri', 'website'),
+    username: column('username', 'login_username'),
+    password: column('password', 'login_password'),
+    notes: column('note', 'notes', 'extra')
+  };
+  if (cols.password < 0) return showToast('This CSV has no password column', 'error');
+
+  const id = entry => JSON.stringify([entry.url, entry.username, entry.password]);
+  const known = new Set(vaultData.entries.map(id));
+  let added = 0, skipped = 0;
+  rows.filter(row => row.some(Boolean)).forEach(row => {
+    const get = key => row[cols[key]] || '';
+    const entry = sanitizeEntry({ title: get('title'), url: get('url'), username: get('username'), password: get('password'), notes: get('notes') });
+    if (!entry.password || known.has(id(entry))) { skipped += 1; return; }
+    known.add(id(entry));
+    vaultData.entries.push(entry);
+    added += 1;
+  });
+  if (added) {
+    vaultData.meta.updatedAt = nowISO();
+    setDirty(true);
+    renderVault();
+  }
+  showToast(`Imported ${added}, skipped ${skipped}. Save the vault, then delete the CSV file.`, 'success');
+}
+
+$('importCsvBtn').addEventListener('click', () => $('csvInput').click());
+$('csvInput').addEventListener('change', async event => {
+  const file = event.target.files[0];
+  event.target.value = '';
+  if (file && vaultData) importCsv(await file.text());
 });
 
 updateGeneratorControls();

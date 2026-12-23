@@ -1,6 +1,31 @@
 // IT / EN language switch shared by every page. PAIRS = [english, italian]
 (() => {
-const PAIRS = [["Next project","Prossimo progetto"],
+const PAIRS = [["Pick your keyboard layout and press the keys: each one lights up on screen in real time.", "Scegli il layout della tua tastiera e premi i tasti: ognuno si illumina a schermo in tempo reale."],
+["Start test", "Inizia il test"],
+["Country layout", "Layout del paese"],
+["Italy", "Italia"],
+["United States", "Stati Uniti"],
+["United Kingdom", "Regno Unito"],
+["Germany", "Germania"],
+["France", "Francia"],
+["Spain", "Spagna"],
+["Physical standard", "Standard fisico"],
+["Size", "Dimensione"],
+["Full size", "Completa"],
+["Without numpad", "Senza tastierino"],
+["Compact", "Compatta"],
+["Reset test", "Azzera test"],
+["Last key", "Ultimo tasto"],
+["Physical code", "Codice fisico"],
+["Keys tested", "Tasti provati"],
+["The Fn key cannot be detected by the browser, and some system shortcuts may be captured by the operating system. On Windows, AltGr also lights up the left Ctrl.", "Il browser non può rilevare il tasto Fn, e alcune scorciatoie di sistema possono essere intercettate dal sistema operativo. Su Windows, AltGr illumina anche il Ctrl sinistro."],
+["Check every key in a minute", "Controlla ogni tasto in un minuto"],
+["Useful for a new, used or repaired keyboard: press each key and see whether it responds. Pressed keys are highlighted, and keys already tested stay green.", "Utile per una tastiera nuova, usata o riparata: premi ogni tasto e verifica che risponda. I tasti premuti si evidenziano e quelli già provati restano verdi."],
+["Everything runs in the browser and no keystroke is saved or sent.", "Tutto avviene nel browser e nessuna battitura viene salvata o inviata."],
+["Country layouts", "Layout nazionali"],
+["Standards: ISO and ANSI", "Standard: ISO e ANSI"],
+["Test every key of your keyboard in real time, with ISO and ANSI layouts for six countries.", "Prova ogni tasto della tastiera in tempo reale, con layout ISO e ANSI di sei paesi."],
+["Next project","Prossimo progetto"],
 ["Projects","Progetti"],
 ["About","Chi sono"],
 ["Experience","Esperienza"],
@@ -452,7 +477,7 @@ function translate(node, key, value, write) {
 }
 function walk(n) {
   if (n.nodeType === 3) return translate(n, 'text', n.data, v => n.data = v);
-  if (n.nodeType !== 1 || n.matches('script,style,.lang-switch')) return;
+  if (n.nodeType !== 1 || n.matches('script,style,.lang-switch,[translate=no]')) return;
   ATTRS.forEach(a => n.hasAttribute(a) && translate(n, a, n.getAttribute(a), v => n.setAttribute(a, v)));
   if (!n.matches('textarea')) n.childNodes.forEach(walk);
 }

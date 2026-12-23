@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Keyboard Tester — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Everyday utilities</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2026</span>
+    </div>
+    <h1 class="hero-headline">Keyboard Tester</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Pick your keyboard layout and press the keys: each one lights up on screen in real time.</p>
+      <div class="hero-actions">
+        <a href="#tester" class="btn-primary">
+          Start test
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/keyboard_tester" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool">
+<div class="kb-section" id="tester">
+  <div class="kb-card">
+    <div class="kb-controls">
+      <label><span>Country layout</span>
+        <select id="country">
+          <option value="it">Italy</option>
+          <option value="us">United States</option>
+          <option value="uk">United Kingdom</option>
+          <option value="de">Germany</option>
+          <option value="fr">France</option>
+          <option value="es">Spain</option>
+        </select>
+      </label>
+      <label><span>Physical standard</span>
+        <select id="standard"><option value="iso">ISO</option><option value="ansi">ANSI</option></select>
+      </label>
+      <label><span>Size</span>
+        <select id="size"><option value="full">Full size</option><option value="tkl">Without numpad</option><option value="compact">Compact</option></select>
+      </label>
+      <button type="button" id="reset">Reset test</button>
+    </div>
+    <div class="kb-info" aria-live="polite">
+      <div><p>Last key</p><strong id="lastKey" translate="no">—</strong></div>
+      <div><p>Physical code</p><strong id="lastCode" translate="no">—</strong></div>
+      <div><p>Keys tested</p><strong id="count">0</strong></div>
+    </div>
+    <div class="kb-scroll"><div class="keyboard" id="keyboard" translate="no"></div></div>
+    <p class="kb-note">The Fn key cannot be detected by the browser, and some system shortcuts may be captured by the operating system. On Windows, AltGr also lights up the left Ctrl.</p>
+  </div>
+</div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">Keyboard Events</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Check every key in a minute</h2>
+      <p class="section-body">Useful for a new, used or repaired keyboard: press each key and see whether it responds. Pressed keys are highlighted, and keys already tested stay green.</p>
+      <p class="section-body">Everything runs in the browser and no keystroke is saved or sent.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">6</div><div class="stat-label">Country layouts</div></div>
+          <div class="stat"><div class="stat-num">2</div><div class="stat-label">Standards: ISO and ANSI</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-project">
+  <a href="../dadi_risiko/dadi_risiko.html">
+    <div><p>Next project</p><h3>Risiko dice</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+<script src="../../i18n.js"></script>
+<script src="../common.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Subnet Calculator — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Everyday utilities</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2026</span>
+    </div>
+    <h1 class="hero-headline">Subnet Calculator</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">IPv4 subnet calculator with VLSM planning and a map of the address space. Everything is computed in your browser.</p>
+      <div class="hero-actions">
+        <a href="#calculator" class="btn-primary">
+          Calculate
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/subnet_calculator" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool">
+<div class="sn-section" id="calculator">
+  <div class="sn-card">
+    <h2>Network details</h2>
+    <p>Enter an address with its prefix or mask.</p>
+    <label for="cidr">Address / prefix</label>
+    <input id="cidr" type="text" value="192.168.1.0/24" spellcheck="false" autocomplete="off">
+    <p class="sn-error" id="cidrError" role="alert" translate="no"></p>
+    <div id="details">
+      <div class="sn-grid" id="results" translate="no"></div>
+      <div class="sn-binary" id="binary" translate="no"></div>
+    </div>
+  </div>
+
+  <div class="sn-card" id="planner">
+    <h2>VLSM planner</h2>
+    <p>Say how many hosts each department needs: the network above is divided starting from the largest request.</p>
+    <div id="rows"></div>
+    <div class="sn-actions">
+      <button type="button" id="addRow">+ Add subnet</button>
+      <button type="button" class="primary" id="plan">Plan subnets</button>
+    </div>
+    <p class="sn-error" id="planError" role="alert" translate="no"></p>
+    <div id="planResult" hidden translate="no">
+      <div class="sn-bar" id="bar" role="img"></div>
+      <div class="sn-ends"><span id="barStart"></span><span id="barEnd"></span></div>
+      <div class="sn-table" id="planTable"></div>
+      <div class="sn-actions"><button type="button" id="export"></button></div>
+    </div>
+  </div>
+
+  <div class="sn-card">
+    <h2>Equal split</h2>
+    <p>Divide the network above into subnets of the same size.</p>
+    <label for="newPrefix">New prefix</label>
+    <select id="newPrefix" translate="no"></select>
+    <p id="splitSummary" translate="no"></p>
+    <div class="sn-table" id="splitTable" translate="no"></div>
+  </div>
+</div>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">HTML5</span>
+  <span class="tech-chip">CSS3</span>
+  <span class="tech-chip">IPv4 · VLSM</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">Plan a network without a spreadsheet</h2>
+      <p class="section-body">Network and broadcast addresses, masks, host range and address type, with the binary view that shows where the network part ends.</p>
+      <p class="section-body">The planner uses the conventional rule that every subnet keeps a network and a broadcast address, so the smallest one it creates is a /30. The calculator above also handles /31 point-to-point links and /32 hosts.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">32</div><div class="stat-label">bit IPv4 addresses</div></div>
+          <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data sent</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-project">
+  <a href="../dadi_risiko/dadi_risiko.html">
+    <div><p>Next project</p><h3>Risiko dice</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="subnet.js"></script>
+<script src="../../i18n.js"></script>
+<script src="script.js"></script>
+<script src="../common.js"></script>
+</body>
+</html>

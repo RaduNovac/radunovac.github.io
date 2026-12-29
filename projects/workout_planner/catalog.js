@@ -5,6 +5,9 @@
   const rows = `
 bench|chest|barbell|2|1|barbell bench press|Barbell bench press|Panca piana con bilanciere|Shoulder blades squeezed, feet on the floor, lower the bar to mid chest.|Scapole addotte, piedi a terra, porta il bilanciere a metà petto.
 incline-db|chest|dumbbell|1|1|dumbbell incline bench press|Incline dumbbell press|Panca inclinata con manubri|Bench at about 30 degrees, lower until elbows are just below the bench.|Panca a circa 30 gradi, scendi finché i gomiti sono poco sotto la panca.
+incline-bb|chest|barbell|2|1|barbell incline bench press|Incline barbell press|Panca inclinata con bilanciere|Bench at about 30 degrees, lower the bar to the upper chest.|Panca a circa 30 gradi, porta il bilanciere alla parte alta del petto.
+incline-machine|chest|machine|1|1|lever incline chest press|Incline machine press|Chest press inclinata|Push up and forward without lifting the back from the pad.|Spingi in alto e in avanti senza staccare la schiena.
+decline-db|chest|dumbbell|2|1|dumbbell decline bench press|Decline dumbbell press|Panca declinata con manubri|Secure the legs and lower to the bottom of the chest.|Blocca le gambe e scendi verso la parte bassa del petto.
 chest-press|chest|machine|1|1|lever chest press|Machine chest press|Chest press|Set the seat so the handles are at mid chest.|Regola il sedile con le maniglie a metà petto.
 pushup|chest|bodyweight|1|1|push-up|Push-up|Piegamenti sulle braccia|Body in a straight line; raise the hands on a bench if too hard.|Corpo in linea; alza le mani su una panca se è troppo difficile.
 db-fly|chest|dumbbell|2|0|dumbbell fly|Dumbbell fly|Croci con manubri|Elbows slightly bent, stop when you feel the stretch.|Gomiti leggermente piegati, fermati quando senti l’allungamento.
@@ -23,6 +26,7 @@ db-press|shoulders|dumbbell|1|1|dumbbell seated shoulder press|Seated dumbbell p
 machine-press|shoulders|machine|1|1|lever shoulder press|Machine shoulder press|Shoulder press alla macchina|Set the seat with the handles at shoulder height.|Regola il sedile con le maniglie all’altezza delle spalle.
 lateral|shoulders|dumbbell|1|0|dumbbell lateral raise|Lateral raise|Alzate laterali|Raise to shoulder height without shrugging.|Sali all’altezza delle spalle senza alzare i trapezi.
 rear-fly|shoulders|dumbbell|1|0|dumbbell rear lateral raise|Rear delt raise|Alzate posteriori|Torso bent forward, lead with the elbows.|Busto inclinato, guida il movimento con i gomiti.
+rear-machine|shoulders|machine|1|0|lever seated reverse fly|Reverse machine fly|Reverse fly alla macchina|Open the arms without pulling with the back.|Apri le braccia senza tirare con la schiena.
 cable-lateral|shoulders|cable|2|0|cable lateral raise|Cable lateral raise|Alzate laterali al cavo|One arm at a time, controlled on the way down.|Un braccio alla volta, controlla la discesa.
 pike|shoulders|bodyweight|2|1|pike push up|Pike push-up|Piegamenti a V|Hips high, bring the head towards the floor.|Bacino alto, porta la testa verso il pavimento.
 bb-curl|biceps|barbell|1|0|barbell curl|Barbell curl|Curl con bilanciere|Elbows still at your sides.|Gomiti fermi lungo i fianchi.

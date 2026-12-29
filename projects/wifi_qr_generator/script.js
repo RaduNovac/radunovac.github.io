@@ -139,7 +139,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   document.getElementById('printBtn').addEventListener('click', () => {
     if (!currentQrData) return;
     const dataUrl = currentQrData.dataUrl;
-    const ssid    = currentQrData.ssid;
+    const ssid    = currentQrData.ssid.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 
     const popup = window.open('', '_blank', 'width=800,height=900');
     popup.document.write(`<!DOCTYPE html>
@@ -213,12 +213,12 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
   <div class="card">
     <div class="corner tl"></div>
     <div class="corner br"></div>
-    <p class="top-label">WiFi Access</p>
+    <p class="top-label">${I18N.t('WiFi Access')}</p>
     <div class="qr-wrap">
       <img src="${dataUrl}" alt="WiFi QR Code">
     </div>
     <p class="ssid">${ssid}</p>
-    <p class="hint">Scan with your camera to connect</p>
+    <p class="hint">${I18N.t('Scan with your camera to connect')}</p>
   </div>
   <script>
     window.onload = function() {

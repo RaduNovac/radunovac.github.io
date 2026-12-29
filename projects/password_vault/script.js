@@ -81,7 +81,7 @@ function formatDateTime(iso) {
   if (!iso) return 'Unknown';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'Unknown';
-  return date.toLocaleString('en-US', {
+  return date.toLocaleString(document.documentElement.lang === 'it' ? 'it-IT' : 'en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -507,7 +507,7 @@ function renderEntryCard(entry, passwordCounts) {
   const urlText = escapeHtml(entry.url || '');
   const username = escapeHtml(entry.username);
   const passwordText = revealed ? escapeHtml(entry.password) : escapeHtml(maskPassword(entry.password));
-  const notes = entry.notes ? `<div class="vault-entry-notes">${escapeHtml(truncateText(entry.notes, 220))}</div>` : '';
+  const notes = entry.notes ? `<div class="vault-entry-notes" translate="no">${escapeHtml(truncateText(entry.notes, 220))}</div>` : '';
 
   const badges = [
     renderBadge(entry.favorite ? 'Pinned' : 'Standard', entry.favorite ? 'accent' : ''),
@@ -522,12 +522,12 @@ function renderEntryCard(entry, passwordCounts) {
     <article class="entry-item vault-entry${editingId === entry.id ? ' editing' : ''}${entry.favorite ? ' pinned' : ''}">
       <div class="vault-entry-header">
         <div class="vault-entry-main">
-          <span class="vault-entry-kicker">${siteLabel}</span>
+          <span class="vault-entry-kicker"${entry.url ? ' translate="no"' : ''}>${siteLabel}</span>
           <div class="entry-header vault-entry-title-row">
-            <span class="entry-title">${escapeHtml(entry.title)}</span>
+            <span class="entry-title" translate="no">${escapeHtml(entry.title)}</span>
             <span class="entry-date">Updated ${formatDateTime(entry.updatedAt)}</span>
           </div>
-          ${safeUrl ? `<a class="vault-entry-link" href="${escapeHtml(safeUrl)}" target="_blank" rel="noreferrer noopener">${urlText}</a>` : '<span class="vault-entry-link muted">No URL saved</span>'}
+          ${safeUrl ? `<a class="vault-entry-link" translate="no" href="${escapeHtml(safeUrl)}" target="_blank" rel="noreferrer noopener">${urlText}</a>` : '<span class="vault-entry-link muted">No URL saved</span>'}
         </div>
         <div class="vault-entry-actions">
           <button class="mini-action" data-action="edit" data-id="${entry.id}" type="button">Edit</button>
@@ -537,7 +537,7 @@ function renderEntryCard(entry, passwordCounts) {
       </div>
       <div class="vault-credential-row">
         <span class="vault-credential-label">Username</span>
-        <span class="vault-credential-value">${username || '(empty)'}</span>
+        <span class="vault-credential-value"${username ? ' translate="no"' : ''}>${username || '(empty)'}</span>
         <div class="vault-inline-actions">
           <button class="mini-action" data-action="copy-user" data-id="${entry.id}" type="button">Copy</button>
         </div>
@@ -878,7 +878,7 @@ function handleFileSelection(input) {
   reader.onload = event => {
     vaultFile = event.target.result;
     $('fileDrop').classList.add('loaded');
-    $('fileDropText').innerHTML = `<strong>${escapeHtml(file.name)}</strong> ready to unlock`;
+    $('fileDropText').innerHTML = `<strong translate="no">${escapeHtml(file.name)}</strong> ready to unlock`;
   };
   reader.readAsArrayBuffer(file);
 }
@@ -972,7 +972,7 @@ function deleteCurrentEntry() {
   const existing = vaultData.entries.find(entry => entry.id === editingId);
   if (!existing) return;
 
-  if (!window.confirm(`Delete the entry "${existing.title}"?`)) {
+  if (!window.confirm(I18N.t(`Delete the entry "${existing.title}"?`))) {
     return;
   }
 
@@ -1035,7 +1035,7 @@ function forceLockVault(message, toastType = '') {
 function requestLockVault() {
   if (!vaultKey || !vaultData) return;
   if (isDirty || isFormPending()) {
-    const shouldLock = window.confirm('You have unsaved changes. Locking now will discard anything not downloaded. Continue?');
+    const shouldLock = window.confirm(I18N.t('You have unsaved changes. Locking now will discard anything not downloaded. Continue?'));
     if (!shouldLock) return;
   }
   forceLockVault('Vault locked', '');
@@ -1221,7 +1221,7 @@ function closeModals() {
 
 function dismissModals() {
   const editing = $('entryModal').classList.contains('open');
-  if (editing && isFormPending() && !window.confirm('Discard the changes to this account?')) return;
+  if (editing && isFormPending() && !window.confirm(I18N.t('Discard the changes to this account?'))) return;
   closeModals();
   resetForm();
   renderVault();
@@ -1255,7 +1255,7 @@ if (window.showOpenFilePicker) {
       vaultFile = await file.arrayBuffer();
       pickedHandle = handle;
       $('fileDrop').classList.add('loaded');
-      $('fileDropText').innerHTML = `<strong>${escapeHtml(file.name)}</strong> ready to unlock`;
+      $('fileDropText').innerHTML = `<strong translate="no">${escapeHtml(file.name)}</strong> ready to unlock`;
     } catch (error) {
       if (error.name !== 'AbortError') showToast('Could not open the file', 'error');
     }
@@ -1372,3 +1372,6 @@ updateEntryStrength();
 generatePassword();
 initRevealAnimations();
 resetVaultState();
+
+// Dates and dialogs follow the language selector
+new MutationObserver(() => { if (vaultData) renderVault(); }).observe(document.documentElement, { attributeFilter: ['lang'] });

@@ -15,6 +15,45 @@ const LABELS = {
   type: { full: ['Full body', 'Full body'], upper: ['Upper body', 'Parte superiore'], lower: ['Lower body', 'Parte inferiore'], push: ['Push', 'Spinta'], pull: ['Pull', 'Trazione'], legs: ['Legs', 'Gambe'] }
 };
 
+const ZONE_LABELS = {
+  upper: ['Upper', 'Alto'], mid: ['Middle', 'Medio'], lower: ['Lower', 'Basso'], lats: ['Lats (width)', 'Dorsali (ampiezza)'],
+  front: ['Front', 'Anteriori'], side: ['Side', 'Laterali'], rear: ['Rear', 'Posteriori']
+};
+const zoneLabel = (muscle, zone) => muscle === 'back' && zone === 'mid' ? ['Mid back (thickness)', 'Centro schiena (spessore)'] : ZONE_LABELS[zone];
+
+// Line icons for the equipment (32 × 32)
+const ICONS = {
+  barbell: '<path d="M2 16h28M7 8v16M11 11v10M25 8v16M21 11v10"/>',
+  dumbbell: '<path d="M11 16h10M7 9v14M11 11v10M25 9v14M21 11v10M3 13v6M29 13v6"/>',
+  machine: '<path d="M6 29V3h16v4M3 29h26M16 7v6M22 7v13h-4M10 13h12M10 17h12M10 21h12"/>',
+  cable: '<circle cx="21" cy="8" r="4"/><path d="M27 2v27M27 8h-2M17 8v13M13 27l4-6 4 6z"/>',
+  bodyweight: '<circle cx="16" cy="6" r="3.5"/><path d="M4 9l7 5h10l7-5M16 14v7M16 21l-6 9M16 21l6 9"/>'
+};
+
+// Front and back figure: the left half of each muscle, mirrored for the right one
+const BODY = '<circle class="skin" cx="100" cy="30" r="21"/>'
+  + '<path class="skin" d="M91 48h18v14l30 9q13 5 15 22l8 40 12 62 4 26q-3 11-11 6l-9-30-17-58-6-25-4 42 8 34q3 40-6 76l-4 26q3 30-4 56l-2 24 7 9q-4 6-18 3l-3-40-2-50-6-46h-4l-6 46-2 50-3 40q-14 3-18-3l7-9-2-24q-7-26-4-56l-4-26q-9-36-6-76l8-34-4-42-6 25-17 58-9 30q-8 5-11-6l4-26 12-62 8-40q2-17 15-22l30-9z"/>';
+const SHAPES = {
+  front: {
+    shoulders: 'M70 72q-20 2-23 26l1 10q14-3 22-16l8-16z',
+    chest: 'M98 80q-18-6-28 6-7 12-3 24 8 11 22 8 8-3 9-12z',
+    biceps: 'M50 110q-10 12-10 32l2 14q10 2 14-14l4-22q-3-10-10-10z',
+    abs: 'M84 124h14v17H84zM84 144h14v17H84zM85 164h13v17H85zM87 184h11v18q-10-4-11-18z',
+    quads: 'M72 218q-9 34-3 68l8 24q11 6 15-4l5-44-1-32q-12-2-24-12z'
+  },
+  back: {
+    back: 'M99 62l-13 12-16 8q4 12 1 22 1 36 16 58l12 12z',
+    shoulders: 'M68 74q-18 4-21 25l1 9q14-2 21-15l5-14z',
+    triceps: 'M48 108q-10 12-10 34l3 16q11 0 14-18l2-24q-3-9-9-8z',
+    glutes: 'M98 192q-20-6-28 12-6 18 6 30 12 8 22-2z',
+    hamstrings: 'M71 238q-5 30 2 60l6 14q12 4 15-8l4-44v-20q-13 10-27-2z',
+    calves: 'M76 318q-10 22-4 44l8 18q8 2 10-12l3-30q-6-24-17-20z'
+  }
+};
+
+const figure = view => `<svg viewBox="0 0 200 440" class="figure">${BODY}${Object.entries(SHAPES[view]).map(([muscle, d]) =>
+  `<g class="muscle" data-muscle="${muscle}" role="checkbox"><path d="${d}"/><path d="${d}" transform="matrix(-1 0 0 1 200 0)"/></g>`).join('')}</svg>`;
+
 const NOTES = [
   [['Warm-up', 'Riscaldamento'], ['5 minutes of easy cardio, then 1–2 light sets of the first exercise for each muscle.', '5 minuti di cardio leggero, poi 1–2 serie leggere del primo esercizio di ogni muscolo.']],
   [['Progression', 'Progressione'], ['When you reach the top of the rep range in every set, add a little weight and start again from the bottom.', 'Quando arrivi al massimo delle ripetizioni in tutte le serie, aumenta di poco il carico e riparti dal minimo.']],
@@ -36,7 +75,7 @@ function el(tag, text, className) {
 /* ── Form ── */
 const form = {
   days: 3, goal: 'hypertrophy', level: 'beginner', duration: 60,
-  muscles: [...Planner.MUSCLES], equipment: [...Planner.EQUIPMENT]
+  muscles: [...Planner.MUSCLES], equipment: [...Planner.EQUIPMENT], zones: []
 };
 
 function renderForm() {
@@ -52,24 +91,93 @@ function renderForm() {
   }
   for (const [name, list] of [['muscles', Planner.MUSCLES], ['equipment', Planner.EQUIPMENT]]) {
     $(name).replaceChildren(...list.map(value => {
-      const label = el('label', undefined, 'pill'), box = el('input');
+      const gear = name === 'equipment';
+      const label = el('label', undefined, gear ? 'gear' : 'pill'), box = el('input');
       box.type = 'checkbox';
       box.value = value;
-      box.checked = form[name].includes(value);
-      box.addEventListener('change', () => { form[name] = [...$(name).querySelectorAll('input:checked')].map(x => x.value); });
-      label.append(box, el('span', tr(LABELS[name === 'muscles' ? 'muscle' : 'equipment'][value])));
+      box.addEventListener('change', () => toggle(name, value, box.checked));
+      const text = el('span', tr(LABELS[gear ? 'equipment' : 'muscle'][value]));
+      if (gear) text.insertAdjacentHTML('afterbegin', `<svg viewBox="0 0 32 32" aria-hidden="true">${ICONS[value]}</svg>`);
+      label.append(box, text);
       return label;
     }));
   }
+  const names = { front: t('Front', 'Fronte'), back: t('Back', 'Retro') };
+  $('body').replaceChildren(...['front', 'back'].map(view => {
+    const box = el('figure');
+    box.innerHTML = figure(view);
+    box.append(el('figcaption', names[view]));
+    box.querySelectorAll('.muscle').forEach(part => {
+      const muscle = part.dataset.muscle, label = tr(LABELS.muscle[muscle]);
+      const title = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+      title.textContent = label;
+      part.prepend(title);
+      part.setAttribute('aria-label', label);
+      // Shoulders are on both figures: one stop is enough for the keyboard
+      part.setAttribute('tabindex', view === 'back' && muscle === 'shoulders' ? '-1' : '0');
+      const flip = () => toggle('muscles', muscle, !form.muscles.includes(muscle));
+      part.addEventListener('click', flip);
+      part.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); } });
+    });
+    return box;
+  }));
+  updateSelection();
+}
+
+function toggle(name, value, on) {
+  form[name] = (name === 'muscles' ? Planner.MUSCLES : Planner.EQUIPMENT).filter(x => x === value ? on : form[name].includes(x));
+  updateSelection();
+}
+
+// Figure, lists, targeted zones and the summary on the button all follow the form
+function updateSelection() {
+  for (const name of ['muscles', 'equipment']) $(name).querySelectorAll('input').forEach(box => { box.checked = form[name].includes(box.value); });
+  $('body').querySelectorAll('.muscle').forEach(part => part.setAttribute('aria-checked', String(form.muscles.includes(part.dataset.muscle))));
+
+  const rows = form.muscles.filter(m => Planner.ZONES[m]).map(muscle => {
+    const row = el('div', undefined, 'zone');
+    row.append(el('strong', tr(LABELS.muscle[muscle])));
+    const chosen = () => form.zones.filter(z => z.startsWith(muscle + ':'));
+    const button = (label, pressed, key, action) => {
+      const b = el('button', label);
+      b.type = 'button';
+      b.dataset.zone = key;
+      b.setAttribute('aria-pressed', String(pressed));
+      b.addEventListener('click', () => {
+        action();
+        updateSelection();
+        $('zones').querySelector(`[data-zone="${key}"]`)?.focus();
+      });
+      return b;
+    };
+    row.append(button(t('All', 'Tutto'), !chosen().length, `${muscle}:all`, () => { form.zones = form.zones.filter(z => !z.startsWith(muscle + ':')); }));
+    Object.keys(Planner.ZONES[muscle]).forEach(zone => {
+      const key = `${muscle}:${zone}`;
+      row.append(button(tr(zoneLabel(muscle, zone)), form.zones.includes(key), key, () => {
+        form.zones = form.zones.includes(key) ? form.zones.filter(z => z !== key) : [...form.zones, key];
+      }));
+    });
+    return row;
+  });
+  $('zones').replaceChildren(...rows);
+  $('zonesTitle').hidden = !rows.length;
+
+  const count = (n, one, many) => `${n} ${n === 1 ? t(...one) : t(...many)}`;
+  $('generateSummary').textContent = [
+    count(form.days, ['day', 'giorno'], ['days', 'giorni']),
+    count(form.muscles.length, ['muscle', 'muscolo'], ['muscles', 'muscoli']),
+    `${form.duration} min`
+  ].join(' · ');
 }
 
 ['days', 'goal', 'level', 'duration'].forEach(name => $(name).addEventListener('change', e => {
   form[name] = name === 'days' || name === 'duration' ? Number(e.target.value) : e.target.value;
+  updateSelection();
 }));
 document.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
   const upper = ['chest', 'back', 'shoulders', 'biceps', 'triceps'];
   form.muscles = Planner.MUSCLES.filter(m => ({ all: true, upper: upper.includes(m), lower: !upper.includes(m), none: false })[button.dataset.preset]);
-  renderForm();
+  updateSelection();
 }));
 
 /* ── Plan state: saved in the browser and in the shareable link ── */
@@ -104,7 +212,7 @@ function save() {
 
 function generate() {
   const seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  plan = Planner.generate({ ...form, seed });
+  plan = Planner.generate({ ...form, zones: form.zones.filter(z => form.muscles.includes(z.split(':')[0])), seed });
   swaps = {};
   // A link opened earlier must not come back over the new plan after a reload
   if (location.hash.startsWith('#p=')) history.replaceState(null, '', location.pathname);
@@ -116,6 +224,7 @@ function generate() {
 const warningText = w => ({
   noExercise: () => t(`No exercise for ${LABELS.muscle[w.muscle]?.[0].toLowerCase()} with this equipment and level: left out.`, `Nessun esercizio per ${LABELS.muscle[w.muscle]?.[1].toLowerCase()} con questa attrezzatura e questo livello: escluso.`),
   fewerDays: () => t(`With so few muscles, ${w.days} days are enough: more would not leave time to recover.`, `Con così pochi muscoli bastano ${w.days} giorni: di più non lascerebbero recuperare.`),
+  noZone: () => t(`${LABELS.muscle[w.muscle]?.[0]}, ${zoneLabel(w.muscle, w.zone)?.[0].toLowerCase()}: no exercise with this equipment and level.`, `${LABELS.muscle[w.muscle]?.[1]}, ${zoneLabel(w.muscle, w.zone)?.[1].toLowerCase()}: nessun esercizio con questa attrezzatura e questo livello.`),
   time: () => t('Some sessions are longer than the time chosen: add days, choose fewer muscles or allow more time.', 'Alcune sedute superano il tempo scelto: aggiungi giorni, scegli meno muscoli o concedi più tempo.'),
   balance: () => t(`You train ${LABELS.muscle[w.has][0].toLowerCase()} but not ${LABELS.muscle[w.missing][0].toLowerCase()}: consider adding it to keep the body balanced.`, `Alleni ${LABELS.muscle[w.has][1].toLowerCase()} ma non ${LABELS.muscle[w.missing][1].toLowerCase()}: valuta di aggiungerlo per un fisico equilibrato.`)
 })[w.code]();

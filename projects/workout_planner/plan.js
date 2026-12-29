@@ -3,6 +3,13 @@
   const catalog = typeof module !== 'undefined' ? require('./catalog.js') : root.CATALOG;
   const MUSCLES = ['chest', 'back', 'quads', 'hamstrings', 'glutes', 'shoulders', 'biceps', 'triceps', 'calves', 'abs'];
   const SMALL = ['biceps', 'triceps', 'calves', 'abs'];
+  // More targeted choices inside some muscles
+  const ZONES = {
+    chest: { upper: ['incline-bb', 'incline-db', 'incline-machine'], mid: ['bench', 'chest-press', 'pushup', 'db-fly', 'cable-cross'], lower: ['dip', 'decline-db'] },
+    back: { lats: ['pulldown', 'pullup', 'straight-pull'], mid: ['inverted-row', 'bb-row', 'db-row', 'seated-row', 'machine-row'] },
+    shoulders: { front: ['ohp', 'db-press', 'machine-press', 'pike'], side: ['lateral', 'cable-lateral'], rear: ['rear-fly', 'rear-machine'] }
+  };
+  const ZONE_KEYS = Object.entries(ZONES).flatMap(([m, z]) => Object.keys(z).map(key => `${m}:${key}`));
   const EQUIPMENT = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'];
   const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'];
   const LEVELS = ['beginner', 'intermediate', 'advanced'];
@@ -49,12 +56,21 @@
       level: pick(s.level, LEVELS, 'beginner'),
       duration: pick(s.duration, DURATIONS, 60),
       equipment: only(s.equipment, EQUIPMENT),
+      zones: only(s.zones, ZONE_KEYS),
       seed: Number.isInteger(s.seed) && s.seed >= 0 && s.seed < 2 ** 32 ? s.seed : 1
     };
   }
 
-  const available = (muscle, s) => catalog.filter(x => x.muscle === muscle && s.equipment.includes(x.equipment)
+  const usable = (muscle, s) => catalog.filter(x => x.muscle === muscle && s.equipment.includes(x.equipment)
     && x.level <= LEVELS.indexOf(s.level) + 1);
+  const chosenZones = (muscle, s) => s.zones.filter(z => z.startsWith(muscle + ':')).map(z => z.split(':')[1]);
+  const zoneOf = x => Object.keys(ZONES[x.muscle] || {}).find(z => ZONES[x.muscle][z].includes(x.id));
+  // The chosen zones only; the whole muscle if none of them can be trained with these choices
+  function available(muscle, s) {
+    const all = usable(muscle, s), zones = chosenZones(muscle, s);
+    const targeted = all.filter(x => zones.includes(zoneOf(x)));
+    return targeted.length ? targeted : all;
+  }
 
   function schedule(s, warnings) {
     let sessions = WEEK[s.days]
@@ -123,13 +139,21 @@
       if (!ok) warnings.push({ code: 'noExercise', muscle: m });
       return ok;
     });
-    const usable = { ...s, muscles };
-    const sessions = muscles.length ? schedule(usable, warnings) : [];
+    for (const m of muscles) {
+      for (const zone of chosenZones(m, s)) if (!usable(m, s).some(x => zoneOf(x) === zone)) warnings.push({ code: 'noZone', muscle: m, zone });
+    }
+    const sessions = muscles.length ? schedule({ ...s, muscles }, warnings) : [];
 
     // Each muscle goes through its shuffled exercises, so that different days get different ones
     const queues = {};
     for (const m of muscles) {
       const shuffled = available(m, s).map(x => [next(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      // With several chosen zones, take them in turn so that none is left behind
+      if (chosenZones(m, s).length > 1) {
+        const rank = new Map(), seen = {};
+        shuffled.forEach(x => { seen[zoneOf(x)] = (seen[zoneOf(x)] || 0) + 1; rank.set(x, seen[zoneOf(x)]); });
+        shuffled.sort((a, b) => rank.get(a) - rank.get(b));
+      }
       // Both lists go through all the exercises, starting from their own kind
       const compound = shuffled.filter(x => x.compound), isolation = shuffled.filter(x => !x.compound);
       queues[m] = { compound: [...compound, ...isolation], isolation: [...isolation, ...compound], used: { compound: 0, isolation: 0 } };
@@ -194,7 +218,7 @@
     return total;
   }
 
-  const api = { MUSCLES, EQUIPMENT, GOALS, LEVELS, DURATIONS, normalize, generate, alternatives, replace, weeklySets };
+  const api = { MUSCLES, ZONES, EQUIPMENT, GOALS, LEVELS, DURATIONS, normalize, generate, alternatives, replace, weeklySets };
   if (typeof module !== 'undefined') module.exports = api;
   else root.Planner = api;
 })(this);

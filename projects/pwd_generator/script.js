@@ -151,7 +151,7 @@ document.getElementById('current-year').textContent = new Date().getFullYear();
 
   copyBtn.addEventListener('click', async () => {
     const pwd = display.textContent;
-    if (!pwd || pwd === 'Click generate to start') return;
+    if (!pwd || pwd === I18N.t('Click generate to start')) return;
     await navigator.clipboard.writeText(pwd);
     copyBtn.classList.add('copied');
     copyBtn.innerHTML = `<svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M3 9l5 5 7-8" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

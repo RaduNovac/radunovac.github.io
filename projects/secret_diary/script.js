@@ -15,13 +15,13 @@ document.getElementById('year').textContent = new Date().getFullYear();
     return `${year}-${month}-${day}`;
   }
   function formatDate(iso) {
-    return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { year:'numeric', month:'long', day:'numeric' });
+    return new Date(iso + 'T00:00:00').toLocaleDateString(document.documentElement.lang === 'it' ? 'it-IT' : 'en-US', { year:'numeric', month:'long', day:'numeric' });
   }
   function formatShortDate(iso) {
-    return new Date(iso + 'T00:00:00').toLocaleDateString('en-US', { month:'short', day:'numeric' });
+    return new Date(iso + 'T00:00:00').toLocaleDateString(document.documentElement.lang === 'it' ? 'it-IT' : 'en-US', { month:'short', day:'numeric' });
   }
   function formatMonthYear(monthKey) {
-    return new Date(monthKey + '-01T00:00:00').toLocaleDateString('en-US', { month:'long', year:'numeric' });
+    return new Date(monthKey + '-01T00:00:00').toLocaleDateString(document.documentElement.lang === 'it' ? 'it-IT' : 'en-US', { month:'long', year:'numeric' });
   }
   function toISODate(date) {
     const year = date.getFullYear();
@@ -203,7 +203,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     reader.onload = e => {
       diaryFile = e.target.result;
       document.getElementById('fileDrop').classList.add('loaded');
-      document.getElementById('fileDropText').innerHTML = `<strong>${file.name}</strong> ready to unlock`;
+      document.getElementById('fileDropText').innerHTML = `<strong translate="no">${escapeHtml(file.name)}</strong> ready to unlock`;
     };
     reader.readAsArrayBuffer(file);
   }
@@ -274,14 +274,21 @@ document.getElementById('year').textContent = new Date().getFullYear();
     return years;
   }
 
+  // Dates follow the language selector
+  new MutationObserver(() => {
+    if (!diaryData) return;
+    renderEntries();
+    document.getElementById('entryDateDisplay').textContent = formatDate(pendingEntry ? pendingEntry.date : todayISO());
+  }).observe(document.documentElement, { attributeFilter: ['lang'] });
+
   function renderEntryCard(entry) {
     return `
       <article class="entry-item">
         <div class="entry-header">
-          <span class="entry-title">${escapeHtml(entry.title) || '(untitled)'}</span>
+          <span class="entry-title"${entry.title ? ' translate="no"' : ''}>${escapeHtml(entry.title) || '(untitled)'}</span>
           <span class="entry-date">${formatDate(entry.date)}</span>
         </div>
-        <div class="entry-body">${escapeHtml(entry.body)}</div>
+        <div class="entry-body" translate="no">${escapeHtml(entry.body)}</div>
         <div class="entry-readonly-badge">
           <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><rect x="2" y="4.5" width="6" height="5" rx="1" stroke="currentColor" stroke-width="1"/><path d="M3 4.5V3.5a2 2 0 014 0v1" stroke="currentColor" stroke-width="1" stroke-linecap="round"/></svg>
           Read-only
@@ -316,7 +323,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
           <div class="entries-empty-icon">
             <svg width="48" height="48" viewBox="0 0 48 48" fill="none"><circle cx="22" cy="22" r="12" stroke="currentColor" stroke-width="1.5"/><path d="M31 31l9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
           </div>
-          <p>No saved entries match <strong>${escapeHtml(query)}</strong>.</p>
+          <p>No saved entries match <strong translate="no">${escapeHtml(query)}</strong>.</p>
         </div>`;
       return;
     }

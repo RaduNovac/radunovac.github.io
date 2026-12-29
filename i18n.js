@@ -1,6 +1,142 @@
 // IT / EN language switch shared by every page. PAIRS = [english, italian]
 (() => {
-const PAIRS = [["Workout Planner — Radu", "Schede palestra — Radu"],
+const PAIRS = [["Click the figure or the names below.", "Clicca sulla figura o sui nomi qui sotto."],
+["Target specific areas", "Mira a zone specifiche"],
+["PBKDF2 iterations", "Iterazioni PBKDF2"],
+["PBKDF2 key derivation", "Derivazione della chiave con PBKDF2"],
+["Read-only", "Sola lettura"],
+["today", "oggi"],
+["(untitled)", "(senza titolo)"],
+["Secret Diary", "Diario segreto"],
+["Password Vault", "Cassaforte password"],
+["Keyboard Tester", "Test tastiera"],
+["Secret Diary — Radu", "Diario segreto — Radu"],
+["Password Vault - Radu", "Cassaforte password - Radu"],
+["Keyboard Tester — Radu", "Test tastiera — Radu"],
+["Terrible", "Pessima"],
+["Fair", "Discreta"],
+["Good", "Buona"],
+["Strong", "Forte"],
+["Excellent", "Eccellente"],
+["Unbreakable", "Inviolabile"],
+["Code", "Codice"],
+["Please fill in all fields", "Compila tutti i campi"],
+["The municipality code must be 4 characters", "Il codice comune deve avere 4 caratteri"],
+["✓ Copied!", "✓ Copiato!"],
+["Please enter a network name (SSID)", "Inserisci il nome della rete (SSID)"],
+["Please enter the WiFi password", "Inserisci la password del Wi-Fi"],
+["QR code generated — ready to scan!", "Codice QR generato — pronto da scansionare!"],
+["Downloading high-res PNG…", "Scarico il PNG ad alta risoluzione…"],
+["WiFi Access", "Accesso Wi-Fi"],
+["WiFi QR Code", "Codice QR Wi-Fi"],
+["Scan with your camera to connect", "Inquadra con la fotocamera per collegarti"],
+["WPA, WEP, or open", "WPA, WEP o aperta"],
+["Starting LP:", "LP iniziali:"],
+["Set", "Imposta"],
+["Damage", "Danno"],
+["Duel reset — good luck!", "Duello azzerato — buona fortuna!"],
+["Attacker wins", "Vince l’attaccante"],
+["Defender wins", "Vince il difensore"],
+["Draw — both sides lose troops", "Pareggio — entrambi perdono armate"],
+["Defense prevails", "Prevale la difesa"],
+["Attack prevails", "Prevale l’attacco"],
+["not used", "non usato"],
+["Unknown", "Sconosciuto"],
+["Unknown site", "Sito sconosciuto"],
+["No URL saved", "Nessun URL salvato"],
+["Unsaved changes", "Modifiche non salvate"],
+["ready to unlock", "pronto da sbloccare"],
+["No saved accounts", "Nessun account salvato"],
+["No accounts match the current search or filter", "Nessun account corrisponde alla ricerca o al filtro"],
+["No accounts match the current search or filter.", "Nessun account corrisponde alla ricerca o al filtro."],
+["No saved accounts yet - use the editor below to create your first one.", "Ancora nessun account: crea il primo con il modulo qui sotto."],
+["Standard", "Normale"],
+["2FA on", "2FA attiva"],
+["Edit", "Modifica"],
+["Pin", "Fissa"],
+["Unpin", "Sblocca"],
+["Open", "Apri"],
+["Username", "Nome utente"],
+["(empty)", "(vuoto)"],
+["Edit account", "Modifica account"],
+["Update account", "Aggiorna account"],
+["1 day", "1 giorno"],
+["Auto-lock paused - save changes first", "Blocco automatico in pausa: salva prima le modifiche"],
+["Auto-lock paused because the vault has unsaved changes", "Blocco automatico in pausa: ci sono modifiche non salvate"],
+["Vault auto-locked after inactivity", "Cassaforte bloccata per inattività"],
+["Generate a password first", "Prima genera una password"],
+["Generated password copied into the account form", "Password generata copiata nel modulo"],
+["Enter a master key", "Inserisci una chiave principale"],
+["Master key must be at least 8 characters", "La chiave principale deve avere almeno 8 caratteri"],
+["Keys do not match", "Le chiavi non coincidono"],
+["New vault created - start adding accounts", "Cassaforte creata: aggiungi i tuoi account"],
+["Upload a JSON vault first", "Prima carica una cassaforte JSON"],
+["Enter your master key", "Inserisci la chiave principale"],
+["Wrong key or corrupted file", "Chiave errata o file danneggiato"],
+["Add a name first", "Prima aggiungi un nome"],
+["Add or generate a password first", "Prima scrivi o genera una password"],
+["Account updated in memory", "Account aggiornato in memoria"],
+["Account added to the vault", "Account aggiunto alla cassaforte"],
+["Account deleted from the vault", "Account eliminato dalla cassaforte"],
+["Vault saved to file", "Cassaforte salvata su file"],
+["Encrypted vault downloaded", "Cassaforte cifrata scaricata"],
+["Saving failed - try again", "Salvataggio non riuscito: riprova"],
+["You have unsaved changes. Locking now will discard anything not downloaded. Continue?", "Ci sono modifiche non salvate. Bloccando ora perderai ciò che non hai scaricato. Continuare?"],
+["Vault locked", "Cassaforte bloccata"],
+["Account pinned", "Account fissato"],
+["Account unpinned", "Account sbloccato"],
+["This entry has no valid URL", "Questa voce non ha un URL valido"],
+["Username copied", "Nome utente copiato"],
+["Password copied", "Password copiata"],
+["Generated password copied", "Password generata copiata"],
+["Copy failed", "Copia non riuscita"],
+["Discard the changes to this account?", "Annullare le modifiche a questo account?"],
+["Could not open the file", "Impossibile aprire il file"],
+["The current key is wrong", "La chiave attuale è errata"],
+["Key changed - save the vault to apply it", "Chiave cambiata: salva la cassaforte per applicarla"],
+["This CSV has no password column", "Questo CSV non ha una colonna password"],
+["Unknown vault format", "Formato cassaforte sconosciuto"],
+["Invalid vault payload", "Contenuto della cassaforte non valido"],
+["Unknown diary format", "Formato diario sconosciuto"],
+["Invalid diary payload", "Contenuto del diario non valido"],
+["Enter a secret key", "Inserisci una chiave segreta"],
+["Key must be at least 8 characters", "La chiave deve avere almeno 8 caratteri"],
+["New diary created — start writing!", "Diario creato: inizia a scrivere!"],
+["Upload a .json diary file first", "Prima carica un file .json del diario"],
+["Enter your secret key", "Inserisci la tua chiave segreta"],
+["No previous entries", "Nessuna pagina precedente"],
+["No saved entries yet", "Ancora nessuna pagina salvata"],
+["No past entries — this is your first page.", "Nessuna pagina passata: questa è la prima."],
+["No saved entries match", "Nessuna pagina corrisponde a"],
+["Entry saved and locked in your diary", "Pagina salvata e chiusa nel diario"],
+["Encrypted diary downloaded", "Diario cifrato scaricato"],
+["Save failed — try again", "Salvataggio non riuscito: riprova"],
+["Write something before inserting", "Scrivi qualcosa prima di inserire"],
+["Entry staged — edit freely, then save and download", "Pagina pronta: modificala pure, poi salva e scarica"],
+["Diary locked", "Diario bloccato"],
+["Belgium", "Belgio"],
+["Brazil", "Brasile"],
+["China", "Cina"],
+["Croatia", "Croazia"],
+["Denmark", "Danimarca"],
+["Egypt", "Egitto"],
+["Japan", "Giappone"],
+["Greece", "Grecia"],
+["Ireland", "Irlanda"],
+["Morocco", "Marocco"],
+["Mexico", "Messico"],
+["Moldova", "Moldavia"],
+["Netherlands", "Olanda"],
+["Peru", "Perù"],
+["Poland", "Polonia"],
+["Portugal", "Portogallo"],
+["Switzerland", "Svizzera"],
+["Turkey", "Turchia"],
+["Ukraine", "Ucraina"],
+["Hungary", "Ungheria"],
+["South Korea", "Corea del Sud"],
+["Czech Republic", "Repubblica Ceca"],
+["Workout Planner — Radu", "Schede palestra — Radu"],
 ["Workout Planner", "Schede palestra"],
 ["Gym plans built on your days and muscles, with animated exercises and PDF export.", "Schede per la palestra in base a giorni e muscoli, con esercizi animati ed esportazione in PDF."],
 ["Choose your training days and muscles and get a gym plan with sets, reps, rest and animated exercises.", "Scegli i giorni e i muscoli da allenare e ottieni una scheda con serie, ripetizioni, recuperi ed esercizi animati."],
@@ -573,9 +709,71 @@ const PAIRS = [["Workout Planner — Radu", "Schede palestra — Radu"],
 ["Fill in all the fields","Compila tutti i campi"],
 ["Show","Mostra"],
 ["Hide","Nascondi"]];
+const TEMPLATES = [["Turn {}", "Turno {}"],
+["{} | 1 entry", "{} | 1 pagina"],
+["{} | {} entries", "{} | {} pagine"],
+["Player {}", "Giocatore {}"],
+["took {} damage", "ha subito {} danni"],
+["starting LP set to {}", "LP iniziali impostati a {}"],
+["👑 {} wins the duel!", "👑 {} vince il duello!"],
+["1 player — let's duel!", "1 giocatore — si duella!"],
+["{} players — let's duel!", "{} giocatori — si duella!"],
+["{} account", "{} account"],
+["{} accounts", "{} account"],
+["1 saved account", "1 account salvato"],
+["{} saved accounts", "{} account salvati"],
+["Showing all 1 saved account", "Mostrato l’unico account salvato"],
+["Showing all {} saved accounts", "Mostrati tutti i {} account salvati"],
+["Showing {} of {} saved account", "Mostrati {} di {} account salvato"],
+["Showing {} of {} saved accounts", "Mostrati {} di {} account salvati"],
+["{} days", "{} giorni"],
+["{} bits", "{} bit"],
+["{} bits of entropy", "{} bit di entropia"],
+["Created {} | Updated {}", "Creato {} | Aggiornato {}"],
+["Created {}", "Creato {}"],
+["Updated {}", "Aggiornato {}"],
+["Password age {}", "Età password {}"],
+["Auto-lock in {}", "Blocco automatico tra {}"],
+["Vault unlocked - 1 account loaded", "Cassaforte sbloccata: 1 account caricato"],
+["Vault unlocked - {} accounts loaded", "Cassaforte sbloccata: {} account caricati"],
+["Delete the entry \"{}\"?", "Eliminare la voce \"{}\"?"],
+["Imported {}, skipped {}. Save the vault, then delete the CSV file.", "Importati {}, saltati {}. Salva la cassaforte, poi elimina il file CSV."],
+["Diary unlocked — {} entries loaded", "Diario sbloccato: {} pagine caricate"],
+["1 entry", "1 pagina"],
+["{} entries", "{} pagine"],
+["1 previous entry", "1 pagina precedente"],
+["{} previous entries", "{} pagine precedenti"],
+["Showing all 1 saved entry", "Mostrata l’unica pagina salvata"],
+["Showing all {} saved entries", "Mostrate tutte le {} pagine salvate"],
+["Showing {} of {} saved entry", "Mostrate {} di {} pagina salvata"],
+["Showing {} of {} saved entries", "Mostrate {} di {} pagine salvate"],
+["No results for \"{}\"", "Nessun risultato per \"{}\""],
+["1 character", "1 carattere"],
+["{} characters", "{} caratteri"],
+["Week {}", "Settimana {}"]];
 const norm = s => s.replace(/\s+/g, ' ').trim();
 const dict = { en: new Map(), it: new Map() };
 PAIRS.forEach(([en, it]) => { dict.it.set(en, it); dict.en.set(it, en); });
+const patterns = {};
+for (const [to, from] of [['it', 0], ['en', 1]]) {
+  // The template with most fixed text first, so that "{} account" does not catch "1 saved account"
+  patterns[to] = [...TEMPLATES].sort((a, b) => b[from].replaceAll('{}', '').length - a[from].replaceAll('{}', '').length).map(t => [
+    new RegExp('^' + t[from].split('{}').map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('(.+?)') + '$'),
+    t[1 - from]
+  ]);
+}
+// Translation of one whole string, undefined when there is none
+function find(text) {
+  const exact = dict[lang].get(text);
+  if (exact !== undefined) return exact;
+  for (const [regex, template] of patterns[lang]) {
+    const m = text.match(regex);
+    if (m) {
+      let i = 1;
+      return template.replace(/\{\}/g, () => { const value = m[i++]; return find(value) ?? value; });
+    }
+  }
+}
 const ATTRS = ['placeholder', 'title', 'aria-label'];
 const memo = new WeakMap();
 let lang;
@@ -586,7 +784,7 @@ function translate(node, key, value, write) {
   const store = memo.get(node) || memo.set(node, {}).get(node);
   let m = store[key];
   if (!m || m.out !== value) m = store[key] = { src: value, out: value };
-  const t = dict[lang].get(norm(m.src));
+  const t = find(norm(m.src));
   const out = t === undefined ? m.src : m.src.match(/^\s*/)[0] + t + m.src.match(/\s*$/)[0];
   if (out !== value) { m.out = out; write(out); } else m.out = out;
 }
@@ -615,6 +813,8 @@ function apply() {
   walk(document.body);
 }
 apply();
-new MutationObserver(ms => ms.forEach(m => m.type === 'childList' ? m.addedNodes.forEach(walk) : walk(m.target)))
+window.I18N = { t: text => find(norm(text)) ?? text };
+const skipped = n => (n.nodeType === 1 ? n : n.parentElement)?.closest('[translate=no]');
+new MutationObserver(ms => ms.forEach(m => (m.type === 'childList' ? [...m.addedNodes] : [m.target]).forEach(n => { if (!skipped(n)) walk(n); })))
   .observe(document.body, { subtree: true, childList: true, characterData: true });
 })();

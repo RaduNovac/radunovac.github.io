@@ -6,8 +6,8 @@
   <title>Workout Planner — Radu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="../common.css">
+  <link rel="stylesheet" href="style.css?v=20261229">
+  <link rel="stylesheet" href="../common.css?v=20261229">
 </head>
 <body>
 
@@ -69,16 +69,28 @@
       <div><label for="duration">Session length</label><select id="duration" translate="no"></select></div>
     </div>
     <fieldset><legend>Muscles to train</legend>
-      <div class="pills" id="muscles" translate="no"></div>
-      <div class="sn-actions presets">
-        <button type="button" data-preset="all">Whole body</button>
-        <button type="button" data-preset="upper">Upper body only</button>
-        <button type="button" data-preset="lower">Lower body only</button>
-        <button type="button" data-preset="none">Deselect all</button>
+      <p class="hint">Click the figure or the names below.</p>
+      <div class="picker">
+        <div id="body" translate="no"></div>
+        <div class="picker-side">
+          <div class="pills" id="muscles" translate="no"></div>
+          <div class="sn-actions presets">
+            <button type="button" data-preset="all">Whole body</button>
+            <button type="button" data-preset="upper">Upper body only</button>
+            <button type="button" data-preset="lower">Lower body only</button>
+            <button type="button" data-preset="none">Deselect all</button>
+          </div>
+          <p class="zones-title" id="zonesTitle">Target specific areas</p>
+          <div id="zones" translate="no"></div>
+        </div>
       </div>
     </fieldset>
-    <fieldset><legend>Available equipment</legend><div class="pills" id="equipment" translate="no"></div></fieldset>
-    <div class="sn-actions"><button type="button" class="primary" id="generate">Generate plan</button></div>
+    <fieldset><legend>Available equipment</legend><div class="gears" id="equipment" translate="no"></div></fieldset>
+    <button type="button" class="generate" id="generate">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M11 16h10M7 9v14M11 11v10M25 9v14M21 11v10M3 13v6M29 13v6"/></svg>
+      <span class="generate-text"><strong>Generate plan</strong><small id="generateSummary" translate="no"></small></span>
+      <span class="generate-arrow" aria-hidden="true">→</span>
+    </button>
     <p class="sn-error" id="planError" role="alert" translate="no"></p>
     <ul id="warnings" translate="no"></ul>
   </div>
@@ -159,11 +171,11 @@
   </div>
 </footer>
 
-<script src="jspdf.umd.min.js"></script>
-<script src="catalog.js"></script>
-<script src="plan.js"></script>
-<script src="../../i18n.js"></script>
-<script src="script.js"></script>
-<script src="../common.js"></script>
+<script src="../../i18n.js?v=20261229"></script>
+<script src="jspdf.umd.min.js?v=20261229"></script>
+<script src="catalog.js?v=20261229"></script>
+<script src="plan.js?v=20261229"></script>
+<script src="script.js?v=20261229"></script>
+<script src="../common.js?v=20261229"></script>
 </body>
 </html>

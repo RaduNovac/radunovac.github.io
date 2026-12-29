@@ -27,7 +27,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
         <div class="card-header">
           <span class="crown">👑</span>
           <input class="player-name-input" id="name-${i}" type="text"
-                 value="Player ${i+1}" placeholder="Player ${i+1}">
+                 value="${I18N.t(`Player ${i+1}`)}" placeholder="${I18N.t(`Player ${i+1}`)}">
         </div>
 
         <div class="lp-area">
@@ -108,7 +108,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ── ACTIONS ────────────────────────────────── */
   function getName(i) {
-    return document.getElementById(`name-${i}`)?.value.trim() || `Player ${i+1}`;
+    return document.getElementById(`name-${i}`)?.value.trim() || I18N.t(`Player ${i+1}`);
   }
 
   function dealDamage(i, amount) {
@@ -175,7 +175,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     log.innerHTML = history.slice().reverse().map(h =>
       `<div class="h-item">
         <span class="h-turn">Turn ${h.turn}</span>
-        <span class="h-desc">${h.name} — ${h.action}</span>
+        <span class="h-desc"><span${/^(Player|Giocatore) \d+$/.test(h.name) ? '' : ' translate="no"'}>${h.name.replace(/&/g,'&amp;').replace(/</g,'&lt;')}</span> — <span>${h.action}</span></span>
         <span class="h-val ${h.pos ? 'pos' : ''}">${h.display}</span>
       </div>`
     ).join('');
@@ -235,3 +235,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
   initPlayers(nPlayers);
   buildGrid();
   renderAll();
+  // Default player names follow the language (names typed by hand stay as they are)
+  new MutationObserver(() => {
+    document.querySelectorAll('.player-name-input').forEach((input, i) => {
+      if (/^(Player|Giocatore) \d+$/.test(input.value)) input.value = I18N.t(`Player ${i + 1}`);
+      input.placeholder = I18N.t(`Player ${i + 1}`);
+    });
+    renderHistory();
+  }).observe(document.documentElement, { attributeFilter: ['lang'] });

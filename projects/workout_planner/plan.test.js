@@ -92,3 +92,29 @@ test('the same exercise is not repeated while others are unused', () => {
     assert.strictEqual(new Set(ids).size, ids.length, ids.join());
   }
 });
+
+test('every exercise of a muscle with zones belongs to exactly one zone', () => {
+  for (const [muscle, zones] of Object.entries(P.ZONES)) {
+    const ids = Object.values(zones).flat();
+    assert.strictEqual(new Set(ids).size, ids.length);
+    assert.deepStrictEqual([...ids].sort(), C.filter(x => x.muscle === muscle).map(x => x.id).sort(), muscle);
+  }
+});
+
+test('targeted zones are respected, and all chosen zones are trained', () => {
+  for (let seed = 0; seed < 100; seed++) {
+    for (const [muscle, zones] of Object.entries(P.ZONES)) for (const zone of Object.keys(zones)) {
+      const plan = P.generate({ ...base, seed, muscles: [muscle], zones: [`${muscle}:${zone}`] });
+      plan.days.forEach(d => d.exercises.forEach(x => assert.ok(zones[zone].includes(x.id), `${zone} ${x.id}`)));
+    }
+    const plan = P.generate({ ...base, days: 3, seed, muscles: ['shoulders'], zones: ['shoulders:side', 'shoulders:rear'] });
+    const ids = plan.days.flatMap(d => d.exercises.map(x => x.id));
+    for (const zone of ['side', 'rear']) assert.ok(ids.some(id => P.ZONES.shoulders[zone].includes(id)), `${seed} ${zone}`);
+  }
+});
+
+test('a zone that cannot be trained falls back to the whole muscle with a warning', () => {
+  const plan = P.generate({ ...base, muscles: ['shoulders'], zones: ['shoulders:side'], equipment: ['barbell'] });
+  assert.ok(plan.days.length && plan.warnings.some(w => w.code === 'noZone' && w.zone === 'side'));
+  assert.deepStrictEqual(P.normalize({ zones: ['x:y', 'chest:upper'] }).zones, ['chest:upper']);
+});

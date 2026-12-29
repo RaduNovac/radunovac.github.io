@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workout Planner — Radu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../common.css">
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="../../index.html" class="nav-logo">Radu.</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="../../index.html#projects" class="current">Projects</a></li>
+    <li><a href="../../index.html#about">About</a></li>
+    <li><a href="../../index.html#experience">Experience</a></li>
+    <li><a href="../../index.html#contact">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch" data-lang-switch></div>
+    <a href="../../index.html#contact" class="nav-cta">Get in touch</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-circle-1"></div>
+    <div class="hero-circle-2"></div>
+  </div>
+  <div class="hero-content">
+    <a href="../../index.html#projects" class="back-link">
+      <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      All projects
+    </a>
+    <div class="hero-meta">
+      <span class="hero-tag">Everyday utilities</span>
+      <span class="hero-dot"></span>
+      <span class="hero-year">2026</span>
+    </div>
+    <h1 class="hero-headline">Workout Planner</h1>
+    <div class="hero-bottom">
+      <p class="hero-sub">Choose your training days and muscles and get a gym plan with sets, reps, rest and animated exercises.</p>
+      <div class="hero-actions">
+        <a href="#planner" class="btn-primary">
+          Build your plan
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2l5 5-5 5M2 7h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a href="https://github.com/RaduNovac/radunovac.github.io/tree/main/projects/workout_planner" class="btn-ghost">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="tool">
+<div class="sn-section" id="planner">
+  <div class="sn-card">
+    <h2>Your training</h2>
+    <p>Choose, then generate. The plan is saved in this browser.</p>
+    <div class="fields">
+      <div><label for="days">Training days</label><select id="days" translate="no"></select></div>
+      <div><label for="goal">Goal</label><select id="goal" translate="no"></select></div>
+      <div><label for="level">Level</label><select id="level" translate="no"></select></div>
+      <div><label for="duration">Session length</label><select id="duration" translate="no"></select></div>
+    </div>
+    <fieldset><legend>Muscles to train</legend>
+      <div class="pills" id="muscles" translate="no"></div>
+      <div class="sn-actions presets">
+        <button type="button" data-preset="all">Whole body</button>
+        <button type="button" data-preset="upper">Upper body only</button>
+        <button type="button" data-preset="lower">Lower body only</button>
+        <button type="button" data-preset="none">Deselect all</button>
+      </div>
+    </fieldset>
+    <fieldset><legend>Available equipment</legend><div class="pills" id="equipment" translate="no"></div></fieldset>
+    <div class="sn-actions"><button type="button" class="primary" id="generate">Generate plan</button></div>
+    <p class="sn-error" id="planError" role="alert" translate="no"></p>
+    <ul id="warnings" translate="no"></ul>
+  </div>
+
+  <div id="output" hidden>
+    <div class="sn-card">
+      <h2>Your plan</h2>
+      <p id="summary" translate="no"></p>
+      <p id="volume" translate="no"></p>
+      <div class="sn-actions">
+        <button type="button" class="primary" id="pdf">Download PDF</button>
+        <button type="button" id="txt">Download text file</button>
+        <button type="button" id="share">Copy link</button>
+        <button type="button" id="regenerate">Change exercises</button>
+      </div>
+      <p class="ok" id="status" role="status" translate="no"></p>
+    </div>
+    <div id="days_" translate="no"></div>
+    <div class="sn-card"><h2>How to use it</h2><dl id="notes" translate="no"></dl></div>
+  </div>
+  <p class="credit">Exercise animations by <a href="https://exercisedb.dev" target="_blank" rel="noopener">ExerciseDB (AscendAPI)</a>, non-commercial use.</p>
+</div>
+
+<dialog id="animation" aria-labelledby="animTitle">
+  <h2 id="animTitle" translate="no"></h2>
+  <img id="animImage" alt="" hidden translate="no">
+  <p id="animStatus" role="status" translate="no"></p>
+  <p id="animCue" translate="no"></p>
+  <p class="credit">Exercise animations by <a href="https://exercisedb.dev" target="_blank" rel="noopener">ExerciseDB (AscendAPI)</a>, non-commercial use.</p>
+  <button type="button" id="animClose">Close</button>
+</dialog>
+</div>
+
+
+<!-- TECH STRIP -->
+<div class="tech-strip">
+  <span class="tech-label">Stack</span>
+  <span class="tech-chip">Vanilla JS</span>
+  <span class="tech-chip">ExerciseDB API</span>
+  <span class="tech-chip">jsPDF</span>
+  <span class="tech-chip">localStorage</span>
+</div>
+
+<!-- OVERVIEW -->
+<section class="overview">
+  <div class="overview-inner">
+    <div class="reveal">
+      <p class="section-label">Overview</p>
+      <h2 class="section-title">A plan built on a few clear rules</h2>
+      <p class="section-body">The week is split according to the number of days, so that each muscle is trained more than once. Sets, reps and rest depend on your goal and level.</p>
+      <p class="section-body">Exercises are chosen from a list of about 60. Only the animations come from ExerciseDB: if it is not reachable, the plan works all the same.</p>
+    </div>
+    <div class="reveal reveal-delay-1">
+      <div class="stats-card">
+        <div class="stats-grid">
+          <div class="stat"><div class="stat-num">10</div><div class="stat-label">Muscle groups</div></div>
+          <div class="stat"><div class="stat-num">2–6</div><div class="stat-label">Days a week</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="next-project">
+  <a href="../dadi_risiko/dadi_risiko.html">
+    <div><p>Next project</p><h3>Risiko dice</h3></div>
+    <span aria-hidden="true">→</span>
+  </a>
+</div>
+
+<footer>
+  <span class="logo">Radu.</span>
+  <p>© <span id="year"></span> Radu. All rights reserved.</p>
+  <div class="footer-links">
+    <a href="../../index.html#about">About</a>
+    <a href="../../index.html#projects">Projects</a>
+    <a href="../../index.html#contact">Contact</a>
+  </div>
+</footer>
+
+<script src="jspdf.umd.min.js"></script>
+<script src="catalog.js"></script>
+<script src="plan.js"></script>
+<script src="../../i18n.js"></script>
+<script src="script.js"></script>
+<script src="../common.js"></script>
+</body>
+</html>

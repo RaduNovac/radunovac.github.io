@@ -1,0 +1,200 @@
+// Workout plan generator (no DOM: also used by the tests)
+(root => {
+  const catalog = typeof module !== 'undefined' ? require('./catalog.js') : root.CATALOG;
+  const MUSCLES = ['chest', 'back', 'quads', 'hamstrings', 'glutes', 'shoulders', 'biceps', 'triceps', 'calves', 'abs'];
+  const SMALL = ['biceps', 'triceps', 'calves', 'abs'];
+  const EQUIPMENT = ['barbell', 'dumbbell', 'machine', 'cable', 'bodyweight'];
+  const GOALS = ['strength', 'hypertrophy', 'endurance', 'general'];
+  const LEVELS = ['beginner', 'intermediate', 'advanced'];
+  const DURATIONS = [30, 45, 60, 75, 90];
+  const SPLITS = {
+    full: MUSCLES,
+    upper: ['chest', 'back', 'shoulders', 'biceps', 'triceps'],
+    lower: ['quads', 'hamstrings', 'glutes', 'calves', 'abs'],
+    push: ['chest', 'shoulders', 'triceps'],
+    pull: ['back', 'biceps', 'abs'],
+    legs: ['quads', 'hamstrings', 'glutes', 'calves']
+  };
+  const WEEK = {
+    2: ['full', 'full'], 3: ['full', 'full', 'full'], 4: ['upper', 'lower', 'upper', 'lower'],
+    5: ['push', 'pull', 'legs', 'upper', 'lower'], 6: ['push', 'pull', 'legs', 'push', 'pull', 'legs']
+  };
+  // [sets per muscle per week, reps, rest in seconds, repetitions left in reserve]
+  const WEEKLY = { beginner: 8, intermediate: 11, advanced: 14 };
+  const SCHEME = {
+    strength: { compound: ['4–6', 180, 2], isolation: ['8–10', 90, 2], load: '80–85%' },
+    hypertrophy: { compound: ['6–10', 120, 2], isolation: ['10–15', 75, 1], load: '65–80%' },
+    endurance: { compound: ['15–20', 60, 2], isolation: ['15–25', 45, 2], load: '40–60%' },
+    general: { compound: ['8–12', 90, 3], isolation: ['10–15', 60, 2], load: '60–70%' }
+  };
+  const WARMUP_MINUTES = 8;
+
+  function random(seed) { // mulberry32: the same seed always gives the same plan
+    let a = seed >>> 0;
+    return () => {
+      a = (a + 0x6d2b79f5) | 0;
+      let x = Math.imul(a ^ (a >>> 15), 1 | a);
+      x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x;
+      return ((x ^ (x >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function normalize(s = {}) {
+    const pick = (value, list, fallback) => list.includes(value) ? value : fallback;
+    const only = (values, list) => list.filter(x => Array.isArray(values) && values.includes(x));
+    return {
+      days: pick(s.days, [2, 3, 4, 5, 6], 3),
+      muscles: only(s.muscles, MUSCLES),
+      goal: pick(s.goal, GOALS, 'hypertrophy'),
+      level: pick(s.level, LEVELS, 'beginner'),
+      duration: pick(s.duration, DURATIONS, 60),
+      equipment: only(s.equipment, EQUIPMENT),
+      seed: Number.isInteger(s.seed) && s.seed >= 0 && s.seed < 2 ** 32 ? s.seed : 1
+    };
+  }
+
+  const available = (muscle, s) => catalog.filter(x => x.muscle === muscle && s.equipment.includes(x.equipment)
+    && x.level <= LEVELS.indexOf(s.level) + 1);
+
+  function schedule(s, warnings) {
+    let sessions = WEEK[s.days]
+      .map(type => ({ type, muscles: SPLITS[type].filter(m => s.muscles.includes(m)) }))
+      .filter(x => x.muscles.length);
+    // A narrow selection fills only some of the templates: repeat those
+    const filled = sessions.length;
+    for (let i = 0; filled && sessions.length < s.days; i++) sessions.push({ ...sessions[i % filled], muscles: [...sessions[i % filled].muscles] });
+    // No muscle more than three times a week
+    const count = {};
+    sessions.forEach(x => { x.muscles = x.muscles.filter(m => (count[m] = (count[m] || 0) + 1) <= 3); });
+    sessions = sessions.filter(x => x.muscles.length);
+    if (sessions.length < s.days) warnings.push({ code: 'fewerDays', days: sessions.length });
+    return sessions;
+  }
+
+  const exerciseSeconds = x => x.sets * ((x.reps.startsWith('1') || x.reps.startsWith('2') ? 50 : 40) + x.rest) + 60;
+  const sessionMinutes = list => Math.round(WARMUP_MINUTES + list.reduce((t, x) => t + exerciseSeconds(x), 0) / 60);
+
+  function prescribe(exercise, s) {
+    const [reps, rest, rir] = SCHEME[s.goal][exercise.compound ? 'compound' : 'isolation'];
+    const timed = exercise.id === 'plank';
+    return {
+      id: exercise.id,
+      reps: timed ? '30–45 s' : exercise.equipment === 'bodyweight' ? 'max' : reps,
+      rest: timed ? 60 : rest,
+      rir: timed ? null : s.level === 'beginner' ? Math.max(rir, 2) : rir,
+      load: exercise.compound && exercise.equipment !== 'bodyweight' ? SCHEME[s.goal].load : null
+    };
+  }
+
+  // Bring a session within the time: fewer sets first, then fewer exercises (never a whole muscle)
+  function fit(list, duration) {
+    const muscleOf = x => catalog.find(c => c.id === x.id).muscle;
+    while (sessionMinutes(list) > duration) {
+      const most = Math.max(...list.map(x => x.sets));
+      if (most > 2) { [...list].reverse().find(x => x.sets === most).sets--; continue; }
+      const extra = [...list].reverse().find(x => list.filter(y => muscleOf(y) === muscleOf(x)).length > 1);
+      if (!extra) break;
+      list.splice(list.indexOf(extra), 1);
+    }
+  }
+
+  // Still too long: a muscle trained three times a week can skip one of those days
+  function spread(days, duration) {
+    const muscleOf = x => catalog.find(c => c.id === x.id).muscle;
+    const frequency = m => days.filter(d => d.exercises.some(x => muscleOf(x) === m)).length;
+    for (let changed = true; changed;) {
+      changed = false;
+      for (const day of days) {
+        if (sessionMinutes(day.exercises) <= duration) continue;
+        const extra = [...day.exercises].reverse().find(x => frequency(muscleOf(x)) > 2);
+        if (!extra) continue;
+        day.exercises.splice(day.exercises.indexOf(extra), 1);
+        changed = true;
+      }
+    }
+  }
+
+  function generate(settings) {
+    const s = normalize(settings);
+    const warnings = [];
+    const next = random(s.seed);
+    const muscles = s.muscles.filter(m => {
+      const ok = available(m, s).length > 0;
+      if (!ok) warnings.push({ code: 'noExercise', muscle: m });
+      return ok;
+    });
+    const usable = { ...s, muscles };
+    const sessions = muscles.length ? schedule(usable, warnings) : [];
+
+    // Each muscle goes through its shuffled exercises, so that different days get different ones
+    const queues = {};
+    for (const m of muscles) {
+      const shuffled = available(m, s).map(x => [next(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+      // Both lists go through all the exercises, starting from their own kind
+      const compound = shuffled.filter(x => x.compound), isolation = shuffled.filter(x => !x.compound);
+      queues[m] = { compound: [...compound, ...isolation], isolation: [...isolation, ...compound], used: { compound: 0, isolation: 0 } };
+    }
+    const take = (m, kind) => {
+      const q = queues[m];
+      return q[kind][q.used[kind]++ % q[kind].length];
+    };
+
+    const days = sessions.map(session => {
+      const chosen = [];
+      for (const m of session.muscles) {
+        const frequency = sessions.filter(x => x.muscles.includes(m)).length;
+        const weekly = WEEKLY[s.level] * (SMALL.includes(m) ? 0.7 : 1);
+        const sets = Math.min(8, Math.max(2, Math.round(weekly / frequency)));
+        const count = sets >= 5 ? 2 : 1;
+        for (let i = 0; i < count; i++) {
+          const exercise = take(m, i === 0 && !SMALL.includes(m) ? 'compound' : 'isolation');
+          if (chosen.some(x => x.id === exercise.id)) continue;
+          chosen.push({ ...prescribe(exercise, s), sets: Math.min(4, Math.ceil(sets / count)) });
+        }
+      }
+      // Multi-joint exercises first, abs last
+      const rank = x => { const c = catalog.find(e => e.id === x.id); return c.muscle === 'abs' ? 3 : c.compound ? (SMALL.includes(c.muscle) ? 1 : 0) : 2; };
+      chosen.sort((a, b) => rank(a) - rank(b));
+      fit(chosen, s.duration);
+      return { type: session.type, exercises: chosen };
+    });
+    spread(days, s.duration);
+    days.forEach(d => { d.minutes = sessionMinutes(d.exercises); });
+
+    if (days.some(d => d.minutes > s.duration)) warnings.push({ code: 'time' });
+    const has = m => muscles.includes(m);
+    for (const [a, b] of [['chest', 'back'], ['quads', 'hamstrings'], ['biceps', 'triceps']]) {
+      if (has(a) !== has(b)) warnings.push({ code: 'balance', has: has(a) ? a : b, missing: has(a) ? b : a });
+    }
+    return { settings: s, days, warnings };
+  }
+
+  // Other exercises that can take the place of one in the plan (same muscle, same equipment rules)
+  function alternatives(plan, day, index) {
+    const current = catalog.find(x => x.id === plan.days[day].exercises[index].id);
+    const inDay = plan.days[day].exercises.map(x => x.id);
+    return available(current.muscle, plan.settings).filter(x => !inDay.includes(x.id));
+  }
+
+  function replace(plan, day, index, id) {
+    const exercise = alternatives(plan, day, index).find(x => x.id === id);
+    if (!exercise) return false;
+    const list = plan.days[day].exercises;
+    list[index] = { ...prescribe(exercise, plan.settings), sets: list[index].sets };
+    plan.days[day].minutes = sessionMinutes(list);
+    return true;
+  }
+
+  function weeklySets(plan) {
+    const total = {};
+    plan.days.forEach(d => d.exercises.forEach(x => {
+      const m = catalog.find(c => c.id === x.id).muscle;
+      total[m] = (total[m] || 0) + x.sets;
+    }));
+    return total;
+  }
+
+  const api = { MUSCLES, EQUIPMENT, GOALS, LEVELS, DURATIONS, normalize, generate, alternatives, replace, weeklySets };
+  if (typeof module !== 'undefined') module.exports = api;
+  else root.Planner = api;
+})(this);

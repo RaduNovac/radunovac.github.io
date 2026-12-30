@@ -6,8 +6,8 @@
   <title>File Encryptor — Radu</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261229">
-  <link rel="stylesheet" href="../common.css?v=20261229">
+  <link rel="stylesheet" href="style.css?v=20261230">
+  <link rel="stylesheet" href="../common.css?v=20261230">
 </head>
 <body>
 
@@ -60,7 +60,7 @@
 <div class="tool">
 <div class="sn-section" id="filetool">
   <div class="sn-card">
-    <h2>Your file</h2>
+    <p class="panel-eyebrow">Step 1</p><h2>Your file</h2>
     <p>Drop it here or choose it from your device. Up to 500 MB.</p>
     <label class="drop" id="drop">
       <input type="file" id="file">
@@ -71,7 +71,7 @@
   </div>
 
   <div class="sn-card">
-    <h2 id="cryptTitle" translate="no"></h2>
+    <p class="panel-eyebrow">Step 2</p><h2 id="cryptTitle" translate="no"></h2>
     <p id="cryptHelp" translate="no"></p>
     <form id="cryptForm">
       <div class="fields">
@@ -86,7 +86,7 @@
   </div>
 
   <div class="sn-card">
-    <h2>File hash</h2>
+    <p class="panel-eyebrow">Integrity</p><h2>File hash</h2>
     <p>Compare it with the value published by whoever gave you the file.</p>
     <div class="fields">
       <div><label for="algorithm">Algorithm</label><select id="algorithm" translate="no"><option>SHA-256</option><option>SHA-512</option><option>SHA-1</option></select></div>
@@ -149,9 +149,9 @@
   </div>
 </footer>
 
-<script src="../../i18n.js?v=20261229"></script>
-<script src="filecrypto.js?v=20261229"></script>
-<script src="script.js?v=20261229"></script>
-<script src="../common.js?v=20261229"></script>
+<script src="../../i18n.js?v=20261230"></script>
+<script src="filecrypto.js?v=20261230"></script>
+<script src="script.js?v=20261230"></script>
+<script src="../common.js?v=20261230"></script>
 </body>
 </html>

@@ -8,3 +8,12 @@
   links.addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
 })();
+
+// Clickable tiles that are not <button>: make them usable from the keyboard too.
+document.querySelectorAll('.tool :is(.d-opt,.flag-item,.toggle-row,.choice-card)').forEach(el => {
+  el.tabIndex = 0;
+  el.setAttribute('role', 'button');
+  el.addEventListener('keydown', e => {
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); }
+  });
+});

@@ -100,6 +100,8 @@ function formatCountdown(ms) {
 function withProtocol(url) {
   const trimmed = String(url || '').trim();
   if (!trimmed) return '';
+  if (/^(javascript|data|vbscript):/i.test(trimmed)) return ''; // could run code
+  if (/^[^/:?#\s]+:\d{1,5}([/?#]|$)/.test(trimmed)) return `https://${trimmed}`; // host:port, e.g. nas:5000
   return /^[a-zA-Z][a-zA-Z\d+\-.]*:/.test(trimmed) ? trimmed : `https://${trimmed}`;
 }
 

@@ -75,8 +75,11 @@ document.getElementById('year').textContent = new Date().getFullYear();
     else if (imponibile <= 32000) detrazione += 1000;
     else if (imponibile <= 40000) detrazione += 1000 * (40000 - imponibile) / 8000;
 
+    // Trattamento integrativo: 1.200 euro fino a 15k, se l'imposta supera la detrazione meno 75
+    const integrativo = imponibile <= 15000 && irpef > detrazione - 75 ? 1200 : 0;
+
     const addizionale  = imponibile * (fiscalData[reg].aliq / 100);
-    const nettoAnnuale = imponibile - Math.max(0, irpef - detrazione) - addizionale + sommaEsente;
+    const nettoAnnuale = imponibile - Math.max(0, irpef - detrazione) - addizionale + sommaEsente + integrativo;
     return nettoAnnuale / mens;
   }
 
@@ -86,6 +89,7 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const reg  = document.getElementById('regioneAtN').value;
     const mens = parseInt(document.getElementById('mensAtN').value);
     if (!ral || !reg) { showError('Compila tutti i campi'); return; }
+    if (ral < 0 || ral > 10000000) { showError('Inserisci un importo valido'); return; }
 
     const netto = getNettoFromRal(ral, reg, mens);
     const box   = document.getElementById('resNetto');
@@ -99,8 +103,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const reg         = document.getElementById('regioneNtA').value;
     const mens        = parseInt(document.getElementById('mensNtA').value);
     if (!targetNetto || !reg) { showError('Compila tutti i campi'); return; }
+    if (targetNetto < 0 || targetNetto > 400000) { showError('Inserisci un importo valido'); return; }
 
-    let estimatedRal = targetNetto * mens;
+    // With the low-income bonuses the net can exceed the gross, so start below it
+    let estimatedRal = Math.floor(targetNetto * mens * 0.7 / 100) * 100;
     let currentNetto = 0;
     while (currentNetto < targetNetto) {
       estimatedRal += 100;

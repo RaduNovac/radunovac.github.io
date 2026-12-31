@@ -391,10 +391,10 @@ document.getElementById('year').textContent = new Date().getFullYear();
     let entriesToSave = [...diaryData.entries];
     let savedNewEntry = false;
 
-    // Only include new entry if it was formally inserted
-    if (pendingEntry && (title || body)) {
+    // Whatever is written on the page goes into the file, inserted or not
+    if (title || body) {
       entriesToSave.push({
-        id: pendingEntry.id,
+        id: pendingEntry ? pendingEntry.id : Date.now(),
         date: entryDate,
         title: title || '(untitled)',
         body
@@ -448,7 +448,17 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 
   /* ── LOCK DIARY ────────────────────────────────────── */
+  function hasDraft() {
+    return Boolean(diaryData && (document.getElementById('newTitle').value.trim() || document.getElementById('newBody').value.trim()));
+  }
+  window.addEventListener('beforeunload', event => {
+    if (!hasDraft()) return;
+    event.preventDefault();
+    event.returnValue = '';
+  });
+
   function lockDiary() {
+    if (hasDraft() && !window.confirm(I18N.t('The page you are writing is not saved. Locking now will delete it. Continue?'))) return;
     diaryKey  = null;
     diaryData = null;
     diaryFile = null;
@@ -461,6 +471,9 @@ document.getElementById('year').textContent = new Date().getFullYear();
     document.getElementById('loadKey').value = '';
     resetArchiveSearch();
     resetDraft();
+    // Nothing decrypted must stay in the page
+    document.getElementById('entriesList').innerHTML = '';
+    document.getElementById('searchSummary').textContent = '';
     document.getElementById('fileInput').value = '';
     document.getElementById('fileDrop').classList.remove('loaded');
     document.getElementById('fileDropText').innerHTML = '<strong>Click to upload</strong> your encrypted .json diary file';

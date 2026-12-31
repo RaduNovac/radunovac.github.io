@@ -130,6 +130,32 @@
     }
   }
 
+  // With several zones chosen in a muscle, swap repeated ones until none is left out
+  function cover(days, muscles, s) {
+    const info = x => catalog.find(c => c.id === x.id);
+    for (const m of muscles) {
+      const zones = chosenZones(m, s).filter(z => usable(m, s).some(x => zoneOf(x) === z));
+      if (zones.length < 2) continue;
+      for (const zone of zones) {
+        const slots = days.flatMap(d => d.exercises.map((x, i) => ({ d, i, x: info(x) }))).filter(slot => slot.x.muscle === m);
+        if (slots.some(slot => zoneOf(slot.x) === zone)) continue;
+        const spare = slots.filter(slot => slots.filter(o => zoneOf(o.x) === zoneOf(slot.x)).length > 1).reverse();
+        const pool = available(m, s).filter(x => zoneOf(x) === zone);
+        for (const slot of spare) {
+          const free = pool.filter(x => !slot.d.exercises.some(e => e.id === x.id));
+          const exercise = free.find(x => x.compound === slot.x.compound) || free[0];
+          if (!exercise) continue;
+          const list = slot.d.exercises;
+          list[slot.i] = { ...prescribe(exercise, s), sets: list[slot.i].sets };
+          while (sessionMinutes(list) > s.duration && list.some(x => x.sets > 2)) {
+            [...list].reverse().find(x => x.sets === Math.max(...list.map(y => y.sets))).sets--;
+          }
+          break;
+        }
+      }
+    }
+  }
+
   function generate(settings) {
     const s = normalize(settings);
     const warnings = [];
@@ -183,6 +209,7 @@
       return { type: session.type, exercises: chosen };
     });
     spread(days, s.duration);
+    cover(days, muscles, s);
     days.forEach(d => { d.minutes = sessionMinutes(d.exercises); });
 
     if (days.some(d => d.minutes > s.duration)) warnings.push({ code: 'time' });

@@ -1,6 +1,10 @@
 // IT / EN language switch shared by every page. PAIRS = [english, italian]
 (() => {
 const PAIRS = [["Click the figure or the names below.", "Clicca sulla figura o sui nomi qui sotto."],
+    ['The page you are writing is not saved. Locking now will delete it. Continue?', 'La pagina che stai scrivendo non è salvata. Se blocchi ora verrà cancellata. Continuare?'],
+    ['The town code is a letter followed by three digits (e.g. H501)', 'Il codice comune è una lettera seguita da tre cifre (es. H501)'],
+    ['First and last name must contain letters', 'Nome e cognome devono contenere lettere'],
+    ['Enter a valid amount', 'Inserisci un importo valido'],
     ['wins', 'vince'],
     ['holds', 'resiste'],
     ['Live test', 'Prova in tempo reale'],
@@ -601,7 +605,7 @@ const PAIRS = [["Click the figure or the names below.", "Clicca sulla figura o s
 ["Regional surtaxes","Addizionali regionali reali"],
 ["Each region has its own rate, from 1.23% (Lombardia, Veneto) to 3.33% (Lazio). The tool uses a rate per region, not an average.","Ogni regione ha un'aliquota diversa — da 1,23% (Lombardia, Veneto) fino a 3,33% (Lazio). Il tool usa i valori reali, non una media."],
 ["Employment tax credits","Detrazioni da lavoro"],
-["Includes employee tax credits (up to €50,000) and the tax wedge cut (up to €40,000).","Incluse le detrazioni da lavoro dipendente (fino a €50.000) e il taglio del cuneo fiscale (fino a €40.000)."],
+["Includes employee tax credits (up to €50,000), the supplementary allowance (taxable income up to €15,000) and the tax wedge cut (up to €40,000).","Incluse le detrazioni da lavoro dipendente (fino a €50.000), il trattamento integrativo (fino a €15.000 di imponibile) e il taglio del cuneo fiscale (fino a €40.000)."],
 ["Reverse calculation","Calcolo inverso"],
 ["The calculation works in both directions. The reverse one uses an iterative approach.","Il calcolo RAL → Netto funziona in entrambe le direzioni. Per il calcolo inverso usa un approccio iterativo che converge in pochi cicli."],
 ["12, 13 or 14 payments","12, 13 o 14 mensilità"],

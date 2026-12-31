@@ -118,3 +118,14 @@ test('a zone that cannot be trained falls back to the whole muscle with a warnin
   assert.ok(plan.days.length && plan.warnings.some(w => w.code === 'noZone' && w.zone === 'side'));
   assert.deepStrictEqual(P.normalize({ zones: ['x:y', 'chest:upper'] }).zones, ['chest:upper']);
 });
+
+test('with several zones none is left out when there is room for all', () => {
+  for (const days of [2, 3, 4, 5, 6]) for (const level of P.LEVELS) for (const duration of P.DURATIONS)
+    for (const [muscle, zones] of Object.entries(P.ZONES)) for (let seed = 1; seed <= 20; seed++) {
+      const keys = Object.keys(zones).filter(k => C.some(c => zones[k].includes(c.id) && c.level <= P.LEVELS.indexOf(level) + 1));
+      const plan = P.generate({ ...base, days, level, duration, seed, zones: keys.map(k => `${muscle}:${k}`) });
+      const ids = plan.days.flatMap(d => d.exercises.map(x => x.id)).filter(id => byId[id].muscle === muscle);
+      if (ids.length >= keys.length) for (const k of keys) assert.ok(ids.some(id => zones[k].includes(id)), `${muscle}:${k} ${days}d ${level} ${duration}min seed ${seed}`);
+      for (const d of plan.days) assert.strictEqual(new Set(d.exercises.map(x => x.id)).size, d.exercises.length);
+    }
+});

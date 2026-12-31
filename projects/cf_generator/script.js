@@ -1,8 +1,10 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
   /* ── ALGORITHM (unchanged from original) ──────────────────── */
-  const getC = s => s.replace(/[^BCDFGHJKLMNPQRSTVWXYZ]/gi,'').toUpperCase();
-  const getV = s => s.replace(/[^AEIOU]/gi,'').toUpperCase();
+  // Accented letters count as their base letter (ò is an O)
+  const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  const getC = s => plain(s).replace(/[^BCDFGHJKLMNPQRSTVWXYZ]/gi,'').toUpperCase();
+  const getV = s => plain(s).replace(/[^AEIOU]/gi,'').toUpperCase();
 
   function calcCog(s) { return (getC(s) + getV(s) + 'XXX').substring(0,3); }
   function calcNom(s) {
@@ -27,13 +29,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
     const com  = document.getElementById('com').value.trim();
 
     if (!cog || !nom || !data || !com) { showToast('Compila tutti i campi'); return; }
-    if (com.length !== 4) { showToast('Il codice comune deve avere 4 caratteri'); return; }
+    if (!/^[A-Z]\d{3}$/i.test(com)) { showToast('Il codice comune è una lettera seguita da tre cifre (es. H501)'); return; }
+    if (![cog, nom].every(v => /[a-z]/i.test(plain(v)))) { showToast('Nome e cognome devono contenere lettere'); return; }
 
-    const d    = new Date(data);
+    // Read the parts of the text: new Date("yyyy-mm-dd") shifts a day west of Greenwich
+    const [year, month, day] = data.split('-').map(Number);
     const mesi = ['A','B','C','D','E','H','L','M','P','R','S','T'];
     let cf = calcCog(cog) + calcNom(nom);
-    cf += d.getFullYear().toString().substring(2) + mesi[d.getMonth()];
-    const gg = d.getDate() + (sex === 'F' ? 40 : 0);
+    cf += String(year).slice(-2) + mesi[month - 1];
+    const gg = day + (sex === 'F' ? 40 : 0);
     cf += gg.toString().padStart(2,'0') + com.toUpperCase();
     cf += getCheck(cf);
 

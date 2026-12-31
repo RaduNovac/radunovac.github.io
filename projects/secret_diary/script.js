@@ -97,10 +97,15 @@ document.getElementById('year').textContent = new Date().getFullYear();
   const enc = new TextEncoder();
   const dec = new TextDecoder();
 
-  async function deriveKey(password, salt) {
+  // PBKDF2 rounds for new saves. Files without "iter" were written with 100,000.
+  const KDF_ITERATIONS = 600000;
+  const LEGACY_ITERATIONS = 100000;
+  const MAX_ITERATIONS = 2000000;
+
+  async function deriveKey(password, salt, iterations = KDF_ITERATIONS) {
     const raw = await crypto.subtle.importKey('raw', enc.encode(password), 'PBKDF2', false, ['deriveKey']);
     return crypto.subtle.deriveKey(
-      { name:'PBKDF2', salt, iterations:100000, hash:'SHA-256' },
+      { name:'PBKDF2', salt, iterations, hash:'SHA-256' },
       raw,
       { name:'AES-GCM', length:256 },
       false,
@@ -135,24 +140,30 @@ document.getElementById('year').textContent = new Date().getFullYear();
   }
 
   /* ── SERIALIZE / DESERIALIZE DIARY FILE ────────────── */
-  // File format (JSON): { v:1, salt, iv, data }
+  // File format (JSON): { v:1, iter, salt, iv, data }
   // where data = encrypted JSON string of { entries:[...] }
 
   async function serializeDiary(key, salt, diaryObj) {
     const plaintext = JSON.stringify(diaryObj);
     const { iv, data } = await encrypt(key, plaintext);
-    return JSON.stringify({ v:1, salt: toBase64(salt), iv, data });
+    return JSON.stringify({ v:1, iter:KDF_ITERATIONS, salt: toBase64(salt), iv, data });
   }
 
   async function deserializeDiary(password, fileText) {
     const file = JSON.parse(fileText);
     if (file.v !== 1) throw new Error('Unknown diary format');
     const salt = fromBase64(file.salt);
-    const key  = await deriveKey(password, salt);
+    const iterations = file.iter === undefined ? LEGACY_ITERATIONS : file.iter;
+    if (!Number.isInteger(iterations) || iterations < LEGACY_ITERATIONS || iterations > MAX_ITERATIONS) throw new Error('Unknown diary format');
+    const key = await deriveKey(password, salt, iterations);
     const plain = await decrypt(key, file.iv, file.data);
     const data = JSON.parse(plain);
     if (!data || !Array.isArray(data.entries)) throw new Error('Invalid diary payload');
-    return { key, data, salt: new Uint8Array(salt) };
+    if (iterations === KDF_ITERATIONS) return { key, data, salt: new Uint8Array(salt) };
+
+    // Older file: switch to a stronger key now, so the next save upgrades it.
+    const newSalt = crypto.getRandomValues(new Uint8Array(16));
+    return { key: await deriveKey(password, newSalt), data, salt: newSalt };
   }
 
   /* ── CREATE NEW DIARY ──────────────────────────────── */

@@ -6,8 +6,8 @@
       <title>Radu Novac</title>
       <link rel="preconnect" href="https://fonts.googleapis.com">
       <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
-      <link rel="stylesheet" href="style.css?v=20261231b">
-      <script src="index.js?v=20261231b" defer></script>
+      <link rel="stylesheet" href="style.css?v=20270101">
+      <script src="index.js?v=20270101" defer></script>
   </head>
   <body>
     <nav>
@@ -50,91 +50,120 @@
         <h2 class="section-title">Things I've built</h2>
         <div class="filters"><button class="filter active" data-filter="all" aria-pressed="true">All</button><button class="filter" data-filter="sec" aria-pressed="false">Security &amp; privacy</button><button class="filter" data-filter="util" aria-pressed="false">Everyday utilities</button><button class="filter" data-filter="game" aria-pressed="false">Games</button></div>
       </div>
-      <div class="projects-grid">
-        <a href="projects/secret_diary/secret_diary.html" class="project-card featured" data-cat="sec">
-          <p class="project-tag">Security &amp; privacy</p>
-          <h3 class="project-title">Secret Diary</h3>
-          <p class="project-desc">A fully encrypted personal diary. Every entry is locked with your key using AES-GCM 256-bit — stored in a file only you can open. Nothing ever touches a server.</p>
-          <div class="project-tech"><span class="tech-chip">AES-GCM 256</span><span class="tech-chip">PBKDF2</span><span class="tech-chip">Web Crypto API</span><span class="tech-chip">Zero server</span></div>
-        </a>
-        <a href="projects/password_vault/password_vault.html" class="project-card" data-cat="sec">
-          <p class="project-tag">Security &amp; privacy</p>
-          <h3 class="project-title">Password Vault</h3>
-          <p class="project-desc">A local encrypted password manager stored in a JSON file. Add, edit, delete, generate, pin, and audit credentials entirely in the browser.</p>
-          <div class="project-tech"><span class="tech-chip">AES-GCM 256</span><span class="tech-chip">PBKDF2</span><span class="tech-chip">Password Health</span><span class="tech-chip">Zero server</span></div>
-        </a>
-        <a href="projects/pwd_generator/pwd_generator.html" class="project-card" data-cat="sec">
-          <p class="project-tag">Security &amp; privacy</p>
-          <h3 class="project-title">Password Generator</h3>
-          <p class="project-desc">A full-featured password generator with a lot of options to choose</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/file_crypto/file_crypto.html" class="project-card" data-cat="sec">
-          <p class="project-tag">Security &amp; privacy</p>
-          <h3 class="project-title">File Encryptor</h3>
-          <p class="project-desc">Encrypt and decrypt files with a password, or check their hash. Files never leave your device.</p>
-          <div class="project-tech"><span class="tech-chip">Web Crypto</span><span class="tech-chip">AES-256</span></div>
-        </a>
-        <a href="projects/mail_headers/mail_headers.html" class="project-card" data-cat="sec">
-          <p class="project-tag">Security &amp; privacy</p>
-          <h3 class="project-title">Email Header Analyzer</h3>
-          <p class="project-desc">The path of a message between servers, the delays and the SPF, DKIM and DMARC results.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/cf_generator/cf_generator.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">CF Generator</h3>
-          <p class="project-desc">A complete Italian Codice Fiscale generator. Implements the official algorithm — including foreign country codes — entirely in the browser.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/ral_calculator/ral_calculator.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">RAL Calculator</h3>
-          <p class="project-desc">A rough but handy Italian gross-to-net salary calculator. Applies real IRPEF brackets and regional tax rates. Not a substitute for a CAF, but good enough for a quick sanity check.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/wifi_qr_generator/wifi_qr_generator.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">Wi-Fi QR Code generator</h3>
-          <p class="project-desc">A complete Wi-Fi QR Code generator with SSID Name and PWD with various security options. You can download or print directly the QR Code</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/keyboard_tester/keyboard_tester.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">Keyboard Tester</h3>
-          <p class="project-desc">Test every key of your keyboard in real time, with ISO and ANSI layouts for six countries.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/subnet_calculator/subnet_calculator.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">Subnet Calculator</h3>
-          <p class="project-desc">IPv4 subnets, VLSM planning and a map of the address space, computed entirely in the browser.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/device_test/device_test.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">Device Test</h3>
-          <p class="project-desc">Dead pixel test, webcam preview and microphone level: a quick hardware check in the browser.</p>
-          <div class="project-tech"><span class="tech-chip">Web Audio</span><span class="tech-chip">getUserMedia</span></div>
-        </a>
-        <a href="projects/workout_planner/workout_planner.html" class="project-card" data-cat="util">
-          <p class="project-tag">Everyday utilities</p>
-          <h3 class="project-title">Workout Planner</h3>
-          <p class="project-desc">Gym plans built on your days and muscles, with animated exercises and PDF export.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">ExerciseDB</span></div>
-        </a>
-        <a href="projects/dadi_risiko/dadi_risiko.html" class="project-card" data-cat="game">
-          <p class="project-tag">Games</p>
-          <h3 class="project-title">Risiko dice</h3>
-          <p class="project-desc">A full-featured Risiko dice simulator for the table game</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
-        <a href="projects/yu_gi_oh_counter/yu_gi_oh_counter.html" class="project-card" data-cat="game">
-          <p class="project-tag">Games</p>
-          <h3 class="project-title">Yu-Gi-Oh Counter</h3>
-          <p class="project-desc">A life points tracker for 1, 2 or 3 duelists. No more paper pads or calculator apps — full turn log included.</p>
-          <div class="project-tech"><span class="tech-chip">Vanilla JS</span><span class="tech-chip">HTML5</span></div>
-        </a>
+      <div class="project-groups">
+        <div class="project-group" data-cat="sec">
+          <h3 class="group-title">Security &amp; privacy</h3>
+          <div class="projects-grid">
+            <a href="projects/secret_diary/secret_diary.html" class="project-card tall featured">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18H6z M9 3v18 M12 8h3"/></svg></span>
+              <div>
+                <h4 class="project-title">Secret Diary</h4>
+                <p class="project-desc">An encrypted diary in a file only you can open</p>
+              </div>
+            </a>
+            <a href="projects/password_vault/password_vault.html" class="project-card wide">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></span>
+              <div>
+                <h4 class="project-title">Password Vault</h4>
+                <p class="project-desc">Encrypted password manager, kept on your device</p>
+              </div>
+            </a>
+            <a href="projects/pwd_generator/pwd_generator.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9 M16 7l3 3"/></svg></span>
+              <div>
+                <h4 class="project-title">Password Generator</h4>
+                <p class="project-desc">Strong passwords with the rules you choose</p>
+              </div>
+            </a>
+            <a href="projects/file_crypto/file_crypto.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z M14 3v4h4"/><rect x="9" y="13" width="6" height="5"/></svg></span>
+              <div>
+                <h4 class="project-title">File Encryptor</h4>
+                <p class="project-desc">Encrypt, decrypt and check file hashes</p>
+              </div>
+            </a>
+            <a href="projects/mail_headers/mail_headers.html" class="project-card wide">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+              <div>
+                <h4 class="project-title">Email Header Analyzer</h4>
+                <p class="project-desc">Route, delays, SPF, DKIM and DMARC</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="project-group" data-cat="util">
+          <h3 class="group-title">Everyday utilities</h3>
+          <div class="projects-grid">
+            <a href="projects/workout_planner/workout_planner.html" class="project-card tall featured">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8v8 M3 10v4 M18 8v8 M21 10v4 M6 12h12"/></svg></span>
+              <div>
+                <h4 class="project-title">Workout Planner</h4>
+                <p class="project-desc">Tailored gym plans with PDF export</p>
+              </div>
+            </a>
+            <a href="projects/subnet_calculator/subnet_calculator.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="5"/><rect x="3" y="16" width="6" height="5"/><rect x="15" y="16" width="6" height="5"/><path d="M12 8v4 M6 16v-4h12v4"/></svg></span>
+              <div>
+                <h4 class="project-title">Subnet Calculator</h4>
+                <p class="project-desc">IPv4 subnets, VLSM and an address map</p>
+              </div>
+            </a>
+            <a href="projects/keyboard_tester/keyboard_tester.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h0 M10 10h0 M14 10h0 M18 10h0 M7 14h10"/></svg></span>
+              <div>
+                <h4 class="project-title">Keyboard Tester</h4>
+                <p class="project-desc">Every key in real time, ISO and ANSI</p>
+              </div>
+            </a>
+            <a href="projects/cf_generator/cf_generator.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16h6 M14 10h4 M14 14h4"/></svg></span>
+              <div>
+                <h4 class="project-title">CF Generator</h4>
+                <p class="project-desc">Italian tax code, with the official algorithm</p>
+              </div>
+            </a>
+            <a href="projects/ral_calculator/ral_calculator.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15 9a4 4 0 100 6 M7 11h6 M7 13h5"/></svg></span>
+              <div>
+                <h4 class="project-title">RAL Calculator</h4>
+                <p class="project-desc">Estimate net pay from gross salary</p>
+              </div>
+            </a>
+            <a href="projects/wifi_qr_generator/wifi_qr_generator.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a12 12 0 0116 0 M7 13a7 7 0 0110 0"/><circle cx="12" cy="17" r="1"/></svg></span>
+              <div>
+                <h4 class="project-title">Wi-Fi QR Code generator</h4>
+                <p class="project-desc">Create, download or print your network QR</p>
+              </div>
+            </a>
+            <a href="projects/device_test/device_test.html" class="project-card">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8 M12 16v4"/></svg></span>
+              <div>
+                <h4 class="project-title">Device Test</h4>
+                <p class="project-desc">Dead pixels, webcam and microphone</p>
+              </div>
+            </a>
+          </div>
+        </div>
+        <div class="project-group" data-cat="game">
+          <h3 class="group-title">Games</h3>
+          <div class="projects-grid">
+            <a href="projects/dadi_risiko/dadi_risiko.html" class="project-card wide">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M9 9h0 M15 15h0 M12 12h0"/></svg></span>
+              <div>
+                <h4 class="project-title">Risiko dice</h4>
+                <p class="project-desc">Dice rolls for the board game</p>
+              </div>
+            </a>
+            <a href="projects/yu_gi_oh_counter/yu_gi_oh_counter.html" class="project-card wide">
+              <span class="project-icon"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v16H7z M12 8l3 4-3 4-3-4z"/></svg></span>
+              <div>
+                <h4 class="project-title">Yu-Gi-Oh Counter</h4>
+                <p class="project-desc">Life points for 1, 2 or 3 duelists</p>
+              </div>
+            </a>
+          </div>
+        </div>
       </div>
     </section>
   <!-- ABOUT -->
@@ -230,6 +259,6 @@
         <a href="#contact">Contact</a>
       </div>
     </footer>
-      <script src="i18n.js?v=20261231b"></script>
+      <script src="i18n.js?v=20270101"></script>
   </body>
 </html>

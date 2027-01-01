@@ -9,7 +9,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 const filters = document.querySelectorAll('.filter');
 filters.forEach(btn => btn.addEventListener('click', () => {
   filters.forEach(b => { b.classList.toggle('active', b === btn); b.setAttribute('aria-pressed', b === btn); });
-  document.querySelectorAll('.project-card').forEach(c => {
+  document.querySelectorAll('.project-group').forEach(c => {
     c.hidden = btn.dataset.filter !== 'all' && c.dataset.cat !== btn.dataset.filter;
   });
 }));

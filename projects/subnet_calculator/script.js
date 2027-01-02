@@ -79,15 +79,55 @@ function renderDetails() {
     box.append(el('p', label), el('strong', value));
     return box;
   }));
-  // The network bits are highlighted
-  const lines = [[t('Address', 'Indirizzo'), n.ip], [t('Mask', 'Maschera'), n.mask], [t('Network', 'Rete'), n.network]];
-  $('binary').replaceChildren(...lines.map(([label, value]) => {
-    const bits = Subnet.toBinary(value);
-    const cut = n.prefix + Math.max(0, Math.ceil(n.prefix / 8) - 1); // count the dots
-    const line = el('div', label.padEnd(10));
-    line.append(el('b', bits.slice(0, cut)), bits.slice(cut));
-    return line;
-  }));
+  renderAnd(n);
+}
+
+// Shows how the network address comes out of "address AND mask", octet by octet
+function renderAnd(n) {
+  const octets = value => [24, 16, 8, 0].map(shift => (value >>> shift) & 255);
+  const address = octets(n.ip), mask = octets(n.mask), result = octets(n.network);
+
+  const equation = el('p', undefined, 'and-equation');
+  equation.append(el('span', Subnet.toIp(n.ip)), el('b', 'AND'), el('span', Subnet.toIp(n.mask)),
+    el('b', '='), el('strong', Subnet.toIp(n.network)));
+
+  const blocks = address.map((value, i) => {
+    // Every octet has its own share of the prefix: 0 to 8 network bits
+    const ones = Math.min(8, Math.max(0, n.prefix - i * 8));
+    const row = (op, label, number, className) => {
+      const tr = el('tr', undefined, className);
+      const head = el('th');
+      head.scope = 'row';
+      head.append(el('span', op, 'and-op'), label);
+      tr.append(head);
+      [...number.toString(2).padStart(8, '0')].forEach((bit, j) => tr.append(el('td', bit, j < ones ? 'net' : 'host')));
+      tr.append(el('td', String(number), 'and-dec'));
+      return tr;
+    };
+    const grid = el('table');
+    grid.append(row('', t('Address', 'Indirizzo'), value),
+      row('AND', t('Mask', 'Maschera'), mask[i]),
+      row('=', t('Network', 'Rete'), result[i], 'and-result'));
+
+    const note = ones === 8 ? t('Mask 255: the octet is copied', 'Maschera 255: l’ottetto resta uguale')
+      : ones === 0 ? t('Mask 0: the octet becomes 0', 'Maschera 0: l’ottetto diventa 0')
+      : t(`Network bits: ${ones}, host bits: ${8 - ones}`, `Bit di rete: ${ones}, bit di host: ${8 - ones}`);
+    const box = el('div', undefined, ones > 0 && ones < 8 ? 'and-octet mixed' : 'and-octet');
+    box.append(el('p', t(`Octet ${i + 1}`, `Ottetto ${i + 1}`), 'and-title'), grid, el('p', note, 'and-note'));
+    return box;
+  });
+  const octetGrid = el('div', undefined, 'and-grid');
+  octetGrid.append(...blocks);
+
+  const legend = el('p', undefined, 'and-legend');
+  legend.append(el('span', t('Network bits: copied', 'Bit di rete: copiati'), 'net'),
+    el('span', t('Host bits: set to 0', 'Bit di host: azzerati'), 'host'));
+
+  $('binary').replaceChildren(
+    el('h3', t('How the network address is found', 'Come si ricava l’indirizzo di rete')),
+    el('p', t('A logical AND compares address and mask bit by bit: the result is 1 only when both bits are 1.',
+      'L’AND logico confronta indirizzo e maschera bit per bit: il risultato è 1 solo se entrambi i bit sono 1.'), 'and-rule'),
+    equation, legend, octetGrid);
 }
 
 function addRow(name = '', hosts = '') {

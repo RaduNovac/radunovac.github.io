@@ -14,6 +14,23 @@ filters.forEach(btn => btn.addEventListener('click', () => {
   });
 }));
 
+// Desktop: keep each category on two rows, adding columns (scrollable) when needed.
+const desktop = window.matchMedia('(min-width: 1101px)');
+function fitGrids() {
+  if (!desktop.matches) return;
+  document.querySelectorAll('.projects-grid').forEach(grid => {
+    const cells = [...grid.children].reduce((n, c) => n + (c.matches('.tall, .wide') ? 2 : 1), 0);
+    let cols = Math.max(4, Math.ceil(cells / 2));
+    grid.style.setProperty('--cols', cols);
+    // Wide tiles can leave gaps that push a card to a third row.
+    while (cols < cells && getComputedStyle(grid).gridTemplateRows.split(' ').length > 2) {
+      grid.style.setProperty('--cols', ++cols);
+    }
+  });
+}
+desktop.addEventListener('change', fitGrids);
+fitGrids();
+
 // Mobile menu
 const menuBtn = document.getElementById('menuBtn');
 const navLinks = document.getElementById('navLinks');

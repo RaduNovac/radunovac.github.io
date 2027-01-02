@@ -88,7 +88,14 @@
   .project-group + .project-group { margin-top: 28px; }
   .group-title { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; font-family: 'DM Serif Display', serif; font-weight: 400; font-size: 21px; color: var(--text-main); }
   .group-title::after { content: ''; flex: 1; height: 1px; background: var(--sand); }
-  .projects-grid { display: grid; grid-template-columns: repeat(4,1fr); grid-auto-rows: minmax(152px, auto); grid-auto-flow: dense; gap: 14px; }
+  .projects-grid { display: grid; grid-template-columns: repeat(var(--cols, 4), calc((100% - 42px) / 4)); grid-auto-rows: minmax(152px, auto); grid-auto-flow: dense; gap: 14px; }
+  /* At most two rows: further tiles go to the right and the row scrolls. The
+     padding keeps hover shadows and focus outlines from being clipped. */
+  .projects-grid { overflow-x: auto; padding: 6px; margin: -6px; scroll-padding: 6px; }
+  .projects-grid::-webkit-scrollbar { height: 8px; }
+  .projects-grid::-webkit-scrollbar-track { background: var(--cream-deeper); border-radius: 100px; margin: 0 6px; }
+  .projects-grid::-webkit-scrollbar-thumb { background: var(--terracotta); border-radius: 100px; }
+  @supports not selector(::-webkit-scrollbar) { .projects-grid { scrollbar-width: thin; scrollbar-color: var(--terracotta) var(--cream-deeper); } }
   .project-card { display: flex; flex-direction: column; justify-content: space-between; gap: 12px; padding: 18px; background: var(--cream); border: 1px solid var(--sand); border-radius: 14px; color: inherit; text-decoration: none; transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s; }
   .project-card:hover { border-color: rgba(194,107,71,0.5); transform: translateY(-3px); box-shadow: 0 14px 36px rgba(61,47,36,0.1); }
   .project-card:focus-visible { outline: 2px solid var(--terracotta); outline-offset: 3px; }
